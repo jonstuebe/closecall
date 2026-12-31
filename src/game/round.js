@@ -25,7 +25,7 @@ const SHARE = icon('<path d="M12 14.5V3.5M8 7l4-4 4 4M7.5 10.5h-2v10h13v-10h-2"/
 
 const SKELETON = `
 <header class="top"><div><h1>Close Call</h1><p class="meta"><span class="number"></span> <span class="date"></span></p></div><p class="status"></p></header>
-<section class="camera" aria-label="Today’s photo"><div class="stage"><div class="view"><img draggable="false"></div></div><span class="readout" aria-hidden="true"></span></section>
+<section class="camera" aria-label="Today’s photo"><div class="stage"><div class="view"><img draggable="false"></div><div class="lost" role="alert" hidden><p>The photo didn’t load. Check your connection.</p><button class="again" type="button">Try again</button></div></div><span class="readout" aria-hidden="true"></span></section>
 <div class="scale" aria-hidden="true"></div>
 <ol class="log" aria-label="Your guesses"></ol>
 <div class="shelf"><ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul><p class="hint" role="status"></p></div>
@@ -63,7 +63,7 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     main, src, onToast, deal: { puzzle, photo, focus }, screen: null,
     stage: $('.stage'), view: $('.view'), img: $('img'), scale: $('.scale'),
     form: $('.guess'), slot: $('.slot'), input: $('input'), go: $('.go'), list: $('.suggestions'), hint: $('.hint'), skip: $('.skip'),
-    log: $('.log'), result: $('.result'), title: $('h2'), share: $('.share'), fx: $('.fx'), $,
+    lost: $('.lost'), again: $('.again'), log: $('.log'), result: $('.result'), title: $('h2'), share: $('.share'), fx: $('.fx'), $,
   };
   // Only a finished round runs out at midnight: one still being played is the player's to finish.
   let clock = 0;

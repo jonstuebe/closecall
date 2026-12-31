@@ -64,6 +64,12 @@ h1 { font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02
 .readout { position: absolute; left: 0; bottom: 4px; font-size: 17px; font-weight: 600; opacity: calc(var(--k) * 2 - 1); }
 
 .scale { display: flex; height: calc(var(--down) * 42px); opacity: calc(1 - var(--k) * 2.5); overflow: hidden; }
+.lost { position: absolute; inset: 14%; display: grid; place-content: center; justify-items: center; gap: 12px; color: #fff; font-size: 15px; font-weight: 500; line-height: 1.35; text-align: center; text-wrap: balance; }
+.again { height: 44px; padding: 0 20px; border-radius: 22px; background: #ffffff2e; font-weight: 600; }
+.again:active { opacity: 0.6; }
+.stage.empty .view img { visibility: hidden; }
+.flat .stage.empty .view { background: #282c36; }
+@container (max-height: 190px) { .game[data-phase='playing'] .lost p { position: absolute; clip-path: inset(50%); } }
 .scale span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .scale .is-now { font-weight: 700; }
 .scale i { display: none; position: relative; width: 9px; height: 9px; }

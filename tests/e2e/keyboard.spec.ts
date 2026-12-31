@@ -1,30 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openGame, stubPuzzle } from './helpers';
+import { openGame, phoneKeyboard, stubPuzzle } from './helpers';
 
 const KEYBOARD = 330;
-
-/** A phone's keyboard as Safari reports it: the visible part of the page shrinks, but only once it has finished opening. */
-async function phoneKeyboard(page: Page): Promise<void> {
-  await page.addInitScript((keyboard) => {
-    const viewport = Object.assign(new EventTarget(), { height: innerHeight, width: innerWidth, offsetTop: 0, offsetLeft: 0, scale: 1 });
-    Object.defineProperty(window, 'visualViewport', { value: viewport });
-    let timer = 0;
-    const to = (height: number) => {
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        viewport.height = height;
-        viewport.dispatchEvent(new Event('resize'));
-      }, 380);
-    };
-    addEventListener('focusin', (e) => (e.target as Element).matches('#guess') && to(innerHeight - keyboard));
-    addEventListener('focusout', () => to(innerHeight));
-  }, KEYBOARD);
-}
 
 test.beforeEach(async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Touch screens only');
   await stubPuzzle(page);
-  await phoneKeyboard(page);
+  await phoneKeyboard(page, KEYBOARD);
   await openGame(page);
 });
 

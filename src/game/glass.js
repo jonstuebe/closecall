@@ -7,6 +7,7 @@
 import { calm, clamp, late } from './motion.js';
 
 const BOXES = 26, RIPPLES = 5;
+const REST = 60_000; // with nobody touching anything for this long, the mesh drifts to a stop
 const MESH = [48, 96]; // it holds nothing sharper than this, and costs next to nothing to redraw
 
 /** A 3x3 mesh of colours whose points wander; between them the colours blend by distance. */
@@ -197,10 +198,12 @@ export class Glass {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
     if (!gl) return null;
     const glass = new Glass(canvas, gl);
-    return glass.program ? glass : null;
+    if (glass.program) return glass;
+    glass.dead = true; // or it would come to life, with nothing to draw, if its context were given back
+    return null;
   }
   constructor(canvas, gl) {
-    Object.assign(this, { canvas, gl, ripples: [], until: 0, raf: 0, last: 0, drawn: 0, lost: false });
+    Object.assign(this, { canvas, gl, ripples: [], until: 0, raf: 0, last: 0, drawn: 0, lost: false, owed: false, touched: performance.now(), pace: 1, gone: new AbortController() });
     canvas.addEventListener('webglcontextlost', (e) => {
       if (this.dead) return;
       e.preventDefault(); // or it never comes back
@@ -233,7 +236,12 @@ export class Glass {
     this.texture(0);
     gl.uniform1i(this.at.uPhoto, 0); gl.uniform1i(this.at.uMesh, 1);
     gl.disable(gl.DITHER);
+  }
+  /** From here on, `scene(dt)` is asked what to draw. */
+  start(scene) {
+    this.scene = scene;
     late.draw = (now) => this.render(now);
+    for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'focus', 'close']) addEventListener(type, () => this.stir(), { capture: true, passive: true, signal: this.gone.signal });
   }
   texture(unit) {
     const { gl } = this, t = gl.createTexture();
@@ -259,15 +267,27 @@ export class Glass {
   /** Draws every frame for the next `ms`. After that only the mesh is moving, and it gets half the frames. */
   wake(ms = 200) {
     this.until = Math.max(this.until, performance.now() + ms);
+    this.owed = true;
+    this.ask();
+  }
+  /** Someone's there: the mesh sets off again if it had stopped. */
+  stir() {
+    this.touched = performance.now();
+    this.ask();
+  }
+  ask() {
     if (this.raf || this.dead) return;
     this.last = performance.now();
     this.raf = requestAnimationFrame((t) => this.frame(t));
   }
+  /** Whether the mesh should be drifting: not behind a dialog, and not in front of an empty chair. */
+  watched(now) { return now - this.touched < REST && !document.querySelector('dialog[open]'); }
   frame(now) {
     this.raf = 0;
     if (this.dead) return;
-    const live = now < this.until;
-    if (live || !calm.matches) this.raf = requestAnimationFrame((t) => this.frame(t));
+    const live = now < this.until, drifting = !calm.matches && (this.pace > 0 || this.watched(now));
+    if (live || drifting) this.raf = requestAnimationFrame((t) => this.frame(t));
+    else if (!this.owed) return;
     if (late.due || (!live && now - this.drawn < 30)) return; // when something's moving, motion.js calls render() itself
     this.render(now);
   }
@@ -276,6 +296,8 @@ export class Glass {
     this.drawn = now;
     const dt = clamp((now - this.last) / 1000, 0, 0.05);
     this.last = now;
+    this.owed = false;
+    this.pace = clamp(this.pace + (this.watched(now) ? dt : -dt / 2), 0, 1); // a second to get going, two to settle
     for (const r of this.ripples) r.age += dt;
     this.ripples = this.ripples.filter((r) => r.age < 1.8);
     const s = this.scene(dt);
@@ -308,5 +330,5 @@ export class Glass {
     gl.uniform1f(at.uLod, Math.max(0, Math.log2((s.crop[2] * (this.img?.naturalWidth ?? 1)) / (2 * s.lens[2] * dpr)))); gl.uniform4fv(at.uBox, box); gl.uniform4fv(at.uFill, fill); gl.uniform2fv(at.uForm, form);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  stop() { this.dead = true; late.draw = null; cancelAnimationFrame(this.raf); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  stop() { this.dead = true; this.gone.abort(); late.draw = null; cancelAnimationFrame(this.raf); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 }

@@ -30,7 +30,8 @@ function rect(ui, el) {
 
 /** The mesh right now. It always drifts; a Try sends it surging, and a loss drains some of its colour. */
 function mesh(l, dt) {
-  if (!calm.matches) l.time += dt * (1 + l.surge.x * 9);
+  const pace = l.glass.pace;
+  if (!calm.matches) l.time += dt * (pace * pace * (3 - 2 * pace) + l.surge.x * 9);
   const points = [], inks = [];
   for (let i = 0; i < 9; i++) {
     const a = l.time * (0.17 + (i % 4) * 0.035) + i * 2.4, b = l.time * (0.14 + (i % 5) * 0.03) + i * 1.7;
@@ -148,23 +149,29 @@ function lose(ui) {
 }
 
 /**
- * Loads the Photo into the lens. The rest of the page doesn't wait: until it arrives the glass is dark. Without a
- * connection it's asked for again when one comes back.
+ * Loads the Photo into the lens. The rest of the page doesn't wait: until it arrives the glass is dark. If it can't
+ * be had, the lens opens anyway and says so, and asks again on a tap or when the connection comes back.
  */
 function fetchPhoto(ui) {
-  const { l, img, main } = ui;
+  const { l, img, main, lost, again } = ui;
+  if (l.fetching) return;
+  l.fetching = true;
+  again.textContent = 'Trying…';
   img.src = ui.src;
-  img.decode().then(() => {
-    if (!main.isConnected) return;
-    l.glass?.load(img);
+  const settled = (missing) => {
+    l.fetching = false;
+    if (!main.isConnected) return false;
+    if (!missing && document.activeElement === again) (ui.input.readOnly ? ui.title : ui.input).focus({ preventScroll: true });
+    l.missing = missing;
+    lost.hidden = !missing;
+    ui.stage.classList.toggle('empty', missing);
+    again.textContent = 'Try again';
     wake(ui, 400);
     l.arrive?.();
     l.arrive = null;
-  }, () => {
-    if (!main.isConnected) return;
-    ui.onToast('The photo didn’t load. Check your connection.');
-    addEventListener('online', () => main.isConnected && fetchPhoto(ui), { once: true, signal: l.gone.signal });
-  });
+    return true;
+  };
+  img.decode().then(() => settled(false) && l.glass?.load(img), () => settled(true));
 }
 
 export default {
@@ -196,10 +203,12 @@ export default {
       at: spring(0, { k: 300, c: 21, lo: -0.1, hi: 5.1, on: () => { ui.l.flow = ui.l.at.v / 9; wake(ui, 200); } }),
     };
     const { l } = ui;
-    if (!l.glass) { over.classList.add('flat'); fetchPhoto(ui); return; }
+    ui.again.addEventListener('click', () => fetchPhoto(ui));
+    addEventListener('online', () => l.missing && fetchPhoto(ui), { signal: l.gone.signal });
+    if (!l.glass) { canvas.hidden = true; over.classList.add('flat'); fetchPhoto(ui); return; }
     // A phone may take the graphics context away while the page is in the background. The plain look stands in.
     l.glass.lostTo = (lost) => { over.classList.toggle('flat', lost); canvas.hidden = lost; wake(ui, 400); };
-    l.glass.scene = (dt) => scene(ui, dt);
+    l.glass.start((dt) => scene(ui, dt));
     ui.lens.watch.push(() => pour(ui));
     fetchPhoto(ui);
     // The first scene places the lens, which everything after this leans on.
