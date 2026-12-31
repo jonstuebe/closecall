@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatPuzzleDate, localDateKey } from './lib/puzzle';
-import { cachedDaily, estimatedPuzzleNumber, loadDaily, type Daily } from './lib/daily';
+import { cachedDaily, estimatedPuzzleNumber, loadDaily, photoUrl, type Daily } from './lib/daily';
 import { MAX_TRIES } from './lib/guessing';
 import { loadState, recordFor, recordResult, saveState, type GameState, type PuzzleRecord, type Settings } from './lib/storage';
-import { applyUpdate, onUpdateAvailable } from './lib/pwa';
+import { applyUpdate, keepPhoto, onUpdateAvailable } from './lib/pwa';
 import { loadRules, type Rules } from './game/rules';
 import { setMuted } from './game/round.js';
 import { Toolbar } from './components/Toolbar';
@@ -15,6 +15,9 @@ import { SettingsModal } from './components/SettingsModal';
 import { ToastList, type ToastMessage } from './components/Toast';
 
 type ModalName = 'help' | 'stats' | 'settings' | null;
+
+/** Without it there are no rules to play by. iPhones in Lockdown Mode turn it off, for one. */
+const CAN_PLAY = typeof WebAssembly === 'object';
 
 /** How long the reveal is left alone before stats slide in over it: the glass takes about three seconds to clear. */
 const STATS_DELAY_MS = 4200;
@@ -57,6 +60,11 @@ export function App() {
       window.removeEventListener('online', retry);
     };
   }, [refreshDate, retry]);
+
+  const photo = daily.status === 'ready' ? photoUrl(daily.puzzle) : null;
+  useEffect(() => {
+    if (photo) void keepPhoto(photo);
+  }, [photo]);
 
   // Fetch the Puzzle for the local date, unless it's already loaded.
   const dailyRef = useRef(daily);
@@ -122,13 +130,13 @@ export function App() {
   const puzzleNumber = daily.status === 'ready' ? daily.number : estimatedPuzzleNumber(date);
   const record = daily.status === 'ready' ? recordFor(state, daily.number) : null;
 
-  // Show stats shortly after the reveal, once per finished Puzzle.
+  // Show stats shortly after the reveal, once per finished Puzzle, unless the player has opened something else by then.
   const celebrated = useRef<number | null>(null);
   useEffect(() => {
     if (daily.status !== 'ready' || !record || record.status === 'playing') return;
     if (celebrated.current === daily.number) return;
     celebrated.current = daily.number;
-    const id = window.setTimeout(() => setModal('stats'), STATS_DELAY_MS);
+    const id = window.setTimeout(() => setModal((open) => open ?? 'stats'), STATS_DELAY_MS);
     return () => window.clearTimeout(id);
   }, [daily, record]);
 
@@ -166,7 +174,7 @@ export function App() {
           onExpire={refreshDate}
         />
       ) : (
-        <Placeholder status={daily.status !== 'ready' ? daily.status : rules === 'failed' ? 'offline' : 'loading'} onRetry={retry} />
+        <Placeholder status={!CAN_PLAY ? 'unsupported' : daily.status !== 'ready' ? daily.status : rules === 'failed' ? 'offline' : 'loading'} onRetry={retry} />
       )}
 
       <ToastList toasts={toasts} />

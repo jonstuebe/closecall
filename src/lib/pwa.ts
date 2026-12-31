@@ -1,5 +1,8 @@
 import { registerSW } from 'virtual:pwa-register';
 
+/** The service worker's cache of photos, named in vite.config.ts. */
+const PHOTO_CACHE = 'closecall-photos';
+
 type UpdateHandler = () => void;
 
 let handlers: UpdateHandler[] = [];
@@ -24,6 +27,20 @@ export function onUpdateAvailable(handler: UpdateHandler): () => void {
   return () => {
     handlers = handlers.filter((h) => h !== handler);
   };
+}
+
+/**
+ * Keeps today's photo for offline play when the service worker wasn't there to see it load, as on a first visit.
+ * After that the worker keeps each day's photo itself.
+ */
+export async function keepPhoto(url: string): Promise<void> {
+  if (!('serviceWorker' in navigator) || !('caches' in window) || navigator.serviceWorker.controller) return;
+  await navigator.serviceWorker.ready;
+  try {
+    await (await caches.open(PHOTO_CACHE)).add(url);
+  } catch {
+    // Offline already, or out of room: the game still works while there's a connection.
+  }
 }
 
 /** Activates the waiting service worker and reloads into the new version. */

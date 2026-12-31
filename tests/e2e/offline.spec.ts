@@ -43,3 +43,22 @@ test('says "back tomorrow" when there is no Puzzle for today', async ({ page }) 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Back tomorrow' })).toBeVisible();
 });
+
+test('today’s photo is there offline, even after a single visit', async ({ page, context }) => {
+  await stubPuzzle(page);
+  await openGame(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForTimeout(1500);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('Try 1 of 6')).toBeVisible();
+  await expect.poll(() => page.locator('.view img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1024);
+});
+
+test('says what’s wrong in a browser without WebAssembly', async ({ page }) => {
+  await stubPuzzle(page);
+  await page.addInitScript(() => Reflect.deleteProperty(window, 'WebAssembly'));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'This browser can’t play' })).toBeVisible();
+  await expect(page.getByText('No connection')).toHaveCount(0);
+});

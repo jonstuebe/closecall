@@ -49,7 +49,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Today's photo, cached on first view so the game keeps playing offline.
-            urlPattern: /^\/photos\/.+/,
+            // (A pattern would be tested against the whole address, not the path.)
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/photos/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'closecall-photos',

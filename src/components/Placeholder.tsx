@@ -1,5 +1,14 @@
+const MESSAGES = {
+  none: ['Back tomorrow', 'There’s no close call for today. Check again after midnight.'],
+  offline: ['No connection', 'Close Call needs the network once a day to collect today’s photo.'],
+  unsupported: [
+    'This browser can’t play',
+    'Close Call needs WebAssembly, which is missing or turned off here. Try another browser, or if you use Lockdown Mode, turn it off for this site.',
+  ],
+};
+
 interface PlaceholderProps {
-  status: 'loading' | 'none' | 'offline';
+  status: keyof typeof MESSAGES | 'loading';
   onRetry: () => void;
 }
 
@@ -14,12 +23,8 @@ export function Placeholder({ status, onRetry }: PlaceholderProps) {
         </p>
       ) : (
         <div className="message">
-          <h2>{status === 'none' ? 'Back tomorrow' : 'No connection'}</h2>
-          <p>
-            {status === 'none'
-              ? 'There’s no close call for today. Check again after midnight.'
-              : 'Close Call needs the network once a day to collect today’s photo.'}
-          </p>
+          <h2>{MESSAGES[status][0]}</h2>
+          <p>{MESSAGES[status][1]}</p>
           {status === 'offline' ? (
             <button className="button" type="button" onClick={onRetry}>
               Try again
