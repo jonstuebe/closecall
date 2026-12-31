@@ -191,7 +191,7 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
       ui.lens.limit = screen.zoom;
       if (over) {
         const held = main.contains(document.activeElement) && document.activeElement !== document.body;
-        flip([ui.stage], () => { ui.keyboard.away(); reveal(screen); drawRound(screen); }, 520);
+        flip([ui.stage], () => { ui.keyboard.away(); reveal(screen); drawRound(screen); ui.keyboard.fit(); }, 520);
         if (held) ui.title.focus({ preventScroll: true });
         scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
       } else {

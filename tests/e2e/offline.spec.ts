@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { guess, openGame, stubPuzzle } from './helpers';
+import { TEST_PUZZLE, guess, openGame, stubPuzzle } from './helpers';
 
 test('says so when there is no connection and nothing cached', async ({ page }) => {
   await page.route('**/api/puzzle/*', (route) => route.abort());
@@ -53,6 +53,21 @@ test('today’s photo is there offline, even after a single visit', async ({ pag
   await page.reload();
   await expect(page.getByText('Try 1 of 6')).toBeVisible();
   await expect.poll(() => page.locator('.view img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1024);
+});
+
+test('a web page sent in place of a missing photo is never kept as the photo', async ({ page }) => {
+  const file = 'gone.jpg'; // the site answers an unknown address with its home page, and calls it a success
+  await stubPuzzle(page, 1, { ...TEST_PUZZLE, photo: { ...TEST_PUZZLE.photo, file } });
+  const kept = () => page.evaluate(async (path) => !!(await caches.match(path)), `/photos/${file}`);
+  await openGame(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForTimeout(1500);
+  expect(await kept(), 'by the page, on a first visit').toBe(false);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await page.evaluate((path) => fetch(path), `/photos/${file}`);
+  await page.waitForTimeout(500);
+  expect(await kept(), 'by the service worker').toBe(false);
 });
 
 test('says what’s wrong in a browser without WebAssembly', async ({ page }) => {

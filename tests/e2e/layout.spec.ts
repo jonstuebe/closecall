@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { guess, openGame, pageErrors, phoneKeyboard, stubPuzzle } from './helpers';
+import { closeStats, guess, openGame, pageErrors, phoneKeyboard, stubPuzzle } from './helpers';
 
 test.beforeEach(async ({ page }) => stubPuzzle(page));
 
@@ -43,6 +43,25 @@ test('at 320x256, or 400% zoom, everything can be scrolled to', async ({ page })
   await guess(page, 'raccoon');
   await expect(page.getByRole('heading', { name: 'A raccoon!' })).toBeVisible();
   expect((await box(page, '.view')).height).toBeGreaterThanOrEqual(200);
+});
+
+test('on a screen too short for the game, the result page still scrolls down to Share', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 });
+  await openGame(page);
+  for (let left = 6; left > 0; left--) {
+    await expect(page.getByText(`Try ${7 - left} of 6`)).toBeVisible();
+    await page.locator('.skip').click();
+  }
+  await expect(page.getByRole('heading', { name: 'It was a raccoon.' })).toBeVisible();
+  await closeStats(page);
+  await page.mouse.move(160, 128);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  for (let i = 0; i < 12 && !(await inSight(page, '.share')); i++) {
+    await page.mouse.wheel(0, 60);
+    await page.waitForTimeout(120);
+  }
+  expect(await inSight(page, '.share')).toBe(true);
 });
 
 test('a phone on its side still shows the photo above its keyboard @mobile', async ({ page, isMobile }) => {

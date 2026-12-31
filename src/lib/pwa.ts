@@ -37,7 +37,10 @@ export async function keepPhoto(url: string): Promise<void> {
   if (!('serviceWorker' in navigator) || !('caches' in window) || navigator.serviceWorker.controller) return;
   await navigator.serviceWorker.ready;
   try {
-    await (await caches.open(PHOTO_CACHE)).add(url);
+    const photo = await fetch(url);
+    // A missing photo is answered with the home page, and a success status.
+    if (!photo.ok || !photo.headers.get('content-type')?.startsWith('image/')) return;
+    await (await caches.open(PHOTO_CACHE)).put(url, photo);
   } catch {
     // Offline already, or out of room: the game still works while there's a connection.
   }

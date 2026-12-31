@@ -55,7 +55,8 @@ export default defineConfig({
             options: {
               cacheName: 'closecall-photos',
               expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 7 },
-              cacheableResponse: { statuses: [0, 200] },
+              // The type matters: a missing photo is answered with the home page, and a success status.
+              cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'image/jpeg' } },
             },
           },
         ],
