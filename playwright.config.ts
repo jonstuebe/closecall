@@ -9,6 +9,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
+    // The installed Chrome, on the real graphics chip: the game draws every frame with WebGL.
+    channel: 'chrome',
+    launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

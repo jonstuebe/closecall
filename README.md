@@ -22,9 +22,18 @@ Node 26 (`mise.toml`). The first `npm install` may ask you to approve native ins
 ## Test
 
 ```sh
-npm test             # Vitest: date keys across time zones/DST, the Worker's date gate, puzzle fetch/cache,
-                     # guess matching, viewfinder geometry, suggestions, share text, storage and streaks
-npm run test:e2e     # Playwright: plays the game to a win and a loss, offline, theming, axe accessibility
+npm test             # Vitest: the compiled Blood rules, date keys across time zones/DST, the Worker's date gate,
+                     # puzzle fetch/cache, sharing, storage and streaks
+npm run test:e2e     # Playwright in your installed Chrome: plays to a win and a loss, the on-screen keyboard, offline,
+                     # a late photo, a lost graphics context, reduced motion, theming, axe accessibility
+```
+
+## Rules
+
+The rules, and every word the game screen says, are written in [Blood](blood/src) and run in the browser as `src/game/closecall.wasm`. That file is committed, so building and deploying don't need Blood. After changing a `.blood` file:
+
+```sh
+npm run blood        # check, lint, test and compile (needs mise, and the Android NDK for wasm-ld)
 ```
 
 ## Deploy
@@ -57,7 +66,7 @@ To find photos worth adding, `npm run find-photos` (or `npm run find-photos -- o
 - `zooms` must be six factors, strictly decreasing, ending at `1` — the whole photo on the last try.
 - `fact` is the in-app "Did you know?" card; it never appears in the share text.
 - Every photo's source and licence is tracked in `docs/sources.csv` (not shipped with the app); `photo.credit` is shown to the player on the reveal.
-- `src/lib/animals.ts` is the autocomplete vocabulary. It ships to the client on purpose: it's the same every day, so it gives nothing away, and an answer need not appear in it.
+- `src/lib/animals.ts` is the autocomplete vocabulary, repeated in `blood/src/rules.blood` (a unit test keeps them equal). It ships to the client on purpose: it's the same every day, so it gives nothing away, and an answer need not appear in it.
 
 ## Structure
 
@@ -66,16 +75,22 @@ worker/
   index.ts           GET /api/puzzle/:date with the "today somewhere" gate
   puzzles.ts         launch date, puzzle number, date window
   puzzles.json       every puzzle (server only)
+blood/src/           the rules, in Blood: rules, one round, typo-tolerant suggestions, the door to JavaScript
 src/
+  game/rules.ts         loads the compiled rules; turns a saved game into their state and back
+  game/round.js         one Puzzle on the page: input, DOM updates, sharing
+  game/choreography.js  what every moment looks and sounds like, and the mesh's colours
+  game/glass.js         the WebGL2 renderer: mesh background, lens, panes of glass
+  game/lens.js          where the photo sits at a zoom; never opens wider than the Try allows
+  game/keyboard.js      makes room for the on-screen keyboard
+  game/motion.js, sound.js
   lib/daily.ts       fetch today's puzzle, cache it for offline play
   lib/puzzle.ts      local date key, DST-safe day maths, next midnight
-  lib/guessing.ts    normalization, accept matching, the zoom ladder
-  lib/viewfinder.ts  where the photo sits in the square frame at a given zoom
-  lib/suggest.ts     autocomplete over src/lib/animals.ts
-  lib/share.ts       share text + Web Share API / clipboard fallback
+  lib/guessing.ts    normalization
+  lib/share.ts       Web Share API / clipboard fallback
   lib/storage.ts     versioned localStorage, streaks, stats
   lib/pwa.ts         service worker registration + update prompt
-  components/        Game, Viewfinder, ZoomScale, GuessForm, Result, modals, toasts
+  components/        Game (hosts src/game), Placeholder, Toolbar, modals, toasts
 public/photos/       content-hashed puzzle photos (add with `npm run photos`)
 public/icons/        PWA icons (regenerate with `npm run icons`)
 ```

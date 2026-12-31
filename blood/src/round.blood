@@ -1,0 +1,221 @@
+namespace round
+
+// One Puzzle from first look to reveal. src/game decides how this looks and moves, never what
+// happens or what it says.
+
+@derive(std.Json)
+pub struct State {
+    /// playing, won or lost.
+    pub status: str = "playing"
+    pub tries: Vec<rules.Try> = []
+    /// The field as typed, and the same text lowercased with its accents split off.
+    pub text: str = ""
+    pub folded: str = ""
+    pub items: Vec<str> = []
+    /// The suggestion the arrow keys are on; -1 for none.
+    pub active: i64 = -1
+    pub hint: str = ""
+}
+
+@derive(std.Json)
+pub struct Event {
+    /// show, input, down, up, pick, close, guess or skip.
+    pub kind: str
+    pub text: str = ""
+    pub folded: str = ""
+    pub n: u64 = 0
+}
+
+@derive(std.Json)
+pub struct Step {
+    pub zoom: str
+    /// hit, miss, skip, now or ahead.
+    pub kind: str
+}
+
+@derive(std.Json)
+pub struct Row {
+    pub number: u64
+    pub zoom: str
+    pub text: str
+    pub kind: str
+}
+
+@derive(std.Json)
+pub struct Ending {
+    pub title: str
+    pub sub: str
+    pub fact: str
+    pub credit: str
+    pub share: str
+}
+
+/// Everything the page shows, words included.
+@derive(std.Json)
+pub struct Screen {
+    pub number: str
+    pub date: str
+    pub phase: str
+    pub status: str
+    pub spent: u64
+    pub zoom: f64
+    pub readout: str
+    pub alt: str
+    pub steps: Vec<Step>
+    pub log: Vec<Row>
+    pub text: str
+    pub items: Vec<str>
+    pub active: i64
+    pub hint: str
+    pub ending: Ending
+}
+
+/// What just happened, for motion and sound: miss, skip, hit, refused, pick or nothing.
+pub struct Outcome {
+    pub beat: str = ""
+    /// For the live region.
+    pub say: str = ""
+}
+
+priv fn close(mut s: State) {
+    s.items = []
+    s.active = -1
+}
+
+priv fn spend(mut s: State, t: rules.Try, p: rules.Puzzle) -> Outcome {
+    let kind = t.kind.clone()
+    let text = t.text.clone()
+    s.tries.push(t.clone())
+    close(mut s)
+    if kind == "hit" {
+        s.status = "won"
+        return Outcome { beat: kind, say: "Correct, it’s ${p.display}." }
+    }
+    if s.tries.len() >= rules.MAX_TRIES {
+        s.status = "lost"
+        return Outcome { beat: kind, say: "Out of tries. It was ${p.display}." }
+    }
+    let say = if kind == "skip" { "Zooming out." } else { "Not $text. Zooming out." }
+    Outcome { beat: kind, say }
+}
+
+priv fn refuse(mut s: State, why: str) -> Outcome {
+    s.hint = why.clone()
+    Outcome { beat: "refused" }
+}
+
+pub fn update(mut s: State, e: Event, p: rules.Puzzle) -> Outcome {
+    if s.status != "playing" { return Outcome {} }
+    let count = s.items.len().to_i64()
+    match e.kind {
+        "input" => {
+            s.text = e.text.clone()
+            s.folded = e.folded.clone()
+            s.hint = ""
+            s.items = rules.suggest(rules.normalize(e.folded), s.tries)
+            s.active = -1
+            Outcome {}
+        }
+        "down" if count > 0 => {
+            s.active = (s.active + 1) % count
+            Outcome {}
+        }
+        "up" if count > 0 => {
+            s.active = if s.active <= 0 { count - 1 } else { s.active - 1 }
+            Outcome {}
+        }
+        "pick" if e.n < s.items.len() => {
+            s.text = s.items[e.n].clone()
+            s.folded = s.text.clone()
+            close(mut s)
+            Outcome { beat: "pick" }
+        }
+        "close" => {
+            close(mut s)
+            Outcome {}
+        }
+        "guess" => {
+            close(mut s)
+            let key = rules.normalize(s.folded)
+            if key.is_empty() { return refuse(mut s, "Type an animal, or zoom out without guessing.") }
+            if rules.already_tried(key, s.tries) { return refuse(mut s, "You already tried that one.") }
+            let kind = if rules.is_correct(key, p) { "hit" } else { "miss" }
+            // `text` is trimmed and lowercased by the host, as the live log has it.
+            let t = rules.Try { kind, text: e.text.clone(), key }
+            s.text = ""
+            s.folded = ""
+            spend(mut s, t, p)
+        }
+        // What was typed stays in the field, as it does today.
+        "skip" => spend(mut s, rules.Try { kind: "skip" }, p)
+        _ => Outcome {}
+    }
+}
+
+priv fn capital(s: str) -> str {
+    if s.is_empty() || s.byte(0) < 'a' || s.byte(0) > 'z' { return s.clone() }
+    let up: Vec<u8> = [s.byte(0) - 32]
+    let first = std.text.from_utf8(up) ?? ""
+    "$first${s[1..]}"
+}
+
+priv fn ending(s: State, p: rules.Puzzle) -> Ending {
+    let won = s.status == "won"
+    let n = s.tries.len()
+    let sub = if !won {
+        "Six tries down. Tomorrow’s a new close call."
+    } else if n == 1 {
+        "First try, at full zoom. Sharp eyes."
+    } else {
+        "You got it on try $n of ${rules.MAX_TRIES}."
+    }
+    Ending {
+        title: if won { "${capital(p.display)}!" } else { "It was ${p.display}." }
+        sub
+        fact: p.fact.clone()
+        credit: "Photo: ${p.credit}"
+        share: rules.share_text(p.number, s.tries, won)
+    }
+}
+
+pub fn view(s: State, p: rules.Puzzle) -> Screen {
+    let playing = s.status == "playing"
+    let n = s.tries.len()
+    let steps: Vec<Step> = []
+    for i in 0..rules.MAX_TRIES {
+        let kind = if i < n { s.tries[i].kind.clone() } else if i == n && playing { "now" } else { "ahead" }
+        steps.push(Step { zoom: rules.zoom_label(p.zooms[i]), kind })
+    }
+    let log: Vec<Row> = []
+    for i in 0..n {
+        let t = s.tries[i].clone()
+        let text = if t.kind == "skip" { "Zoomed out" } else { t.text.clone() }
+        log.push(Row { number: i + 1, zoom: rules.zoom_label(p.zooms[i]), text, kind: t.kind.clone() })
+    }
+    let zoom = rules.zoom_for_try(p, if playing { n } else { rules.MAX_TRIES })
+    let status = if playing {
+        "Try ${n + 1} of ${rules.MAX_TRIES}"
+    } else if s.status == "won" {
+        "Got it on $n"
+    } else {
+        "Out of tries"
+    }
+    Screen {
+        number: "No. ${p.number}"
+        date: p.date.clone()
+        phase: s.status.clone()
+        status
+        spent: n
+        zoom
+        readout: rules.zoom_label(zoom)
+        alt: if playing { "A zoomed-in photo of a mystery animal" } else { "A photo of ${p.display}" }
+        steps
+        log
+        text: s.text.clone()
+        items: s.items.clone()
+        active: s.active
+        hint: s.hint.clone()
+        // Nothing about the answer reaches the page until the round is over.
+        ending: if playing { Ending { title: "", sub: "", fact: "", credit: "", share: "" } } else { ending(s, p) }
+    }
+}

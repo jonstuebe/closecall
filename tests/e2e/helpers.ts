@@ -39,3 +39,15 @@ export async function closeStats(page: Page): Promise<void> {
   await dialog.getByRole('button', { name: 'Close' }).click();
   await dialog.waitFor({ state: 'hidden' });
 }
+
+/** Stands in for the clipboard and hides the share sheet, so a run never touches the computer's own. Call before opening the page. */
+export async function captureShare(page: Page): Promise<() => Promise<string>> {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => void Object.assign(window, { copied: text }) } });
+  });
+  return async () => {
+    await page.getByText('Copied results to clipboard').waitFor();
+    return page.evaluate(() => (window as unknown as { copied: string }).copied);
+  };
+}

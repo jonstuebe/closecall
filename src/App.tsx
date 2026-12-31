@@ -4,11 +4,11 @@ import { cachedDaily, estimatedPuzzleNumber, loadDaily, type Daily } from './lib
 import { MAX_TRIES } from './lib/guessing';
 import { loadState, recordFor, recordResult, saveState, type GameState, type PuzzleRecord, type Settings } from './lib/storage';
 import { applyUpdate, onUpdateAvailable } from './lib/pwa';
-import { usePrefersReducedMotion } from './lib/usePrefersReducedMotion';
-import { useVisualViewport } from './lib/useVisualViewport';
-import { Header } from './components/Header';
+import { loadRules, type Rules } from './game/rules';
+import { setMuted } from './game/round.js';
+import { Toolbar } from './components/Toolbar';
 import { Game } from './components/Game';
-import { Camera } from './components/Camera';
+import { Placeholder } from './components/Placeholder';
 import { HelpModal } from './components/HelpModal';
 import { StatsModal } from './components/StatsModal';
 import { SettingsModal } from './components/SettingsModal';
@@ -16,8 +16,8 @@ import { ToastList, type ToastMessage } from './components/Toast';
 
 type ModalName = 'help' | 'stats' | 'settings' | null;
 
-/** How long the reveal is left alone before stats slide in over it. */
-const STATS_DELAY_MS = 1400;
+/** How long the reveal is left alone before stats slide in over it: the glass takes about three seconds to clear. */
+const STATS_DELAY_MS = 4200;
 
 export function App() {
   const [now, setNow] = useState(() => new Date());
@@ -28,9 +28,7 @@ export function App() {
   const [state, setState] = useState<GameState>(loadState);
   const [modal, setModal] = useState<ModalName>(() => (state.seenHelp ? null : 'help'));
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [liveMessage, setLiveMessage] = useState('');
-  const reducedMotion = usePrefersReducedMotion();
-  useVisualViewport();
+  const [rules, setRules] = useState<{ run: Rules } | 'failed' | null>(null);
 
   useEffect(() => saveState(state), [state]);
 
@@ -41,6 +39,7 @@ export function App() {
     else root.dataset.theme = state.settings.theme;
     if (state.settings.highContrast) root.dataset.contrast = 'high';
     else delete root.dataset.contrast;
+    setMuted(!state.settings.sound);
   }, [state.settings]);
 
   const refreshDate = useCallback(() => setNow(new Date()), []);
@@ -74,6 +73,18 @@ export function App() {
       cancelled = true;
     };
   }, [date, attempt]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRules((prev) => (prev === 'failed' ? null : prev));
+    loadRules().then(
+      (ready) => !cancelled && setRules({ run: ready }),
+      () => !cancelled && setRules('failed'),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
 
   const toast = useCallback((message: string) => {
     const id = Date.now() + Math.random();
@@ -140,76 +151,29 @@ export function App() {
 
   return (
     <div className="app">
-      <Header onHelp={() => setModal('help')} onStats={() => setModal('stats')} onSettings={() => setModal('settings')} />
+      <Toolbar onHelp={() => setModal('help')} onStats={() => setModal('stats')} onSettings={() => setModal('settings')} />
 
-      {daily.status === 'ready' ? (
+      {daily.status === 'ready' && rules && rules !== 'failed' ? (
         <Game
           key={daily.number}
+          rules={rules.run}
           puzzle={daily.puzzle}
           puzzleNumber={daily.number}
           date={formatPuzzleDate(now)}
           record={recordFor(state, daily.number)}
           onRecord={onRecord}
-          onAnnounce={setLiveMessage}
           onToast={toast}
           onExpire={refreshDate}
-          reducedMotion={reducedMotion}
         />
       ) : (
-        <Placeholder status={daily.status} number={puzzleNumber} date={formatPuzzleDate(now)} onRetry={retry} />
+        <Placeholder status={daily.status !== 'ready' ? daily.status : rules === 'failed' ? 'offline' : 'loading'} onRetry={retry} />
       )}
 
-      <p className="sr-only" aria-live="polite">
-        {liveMessage}
-      </p>
       <ToastList toasts={toasts} />
 
       <HelpModal open={modal === 'help'} onClose={closeHelp} />
       <StatsModal open={modal === 'stats'} onClose={() => setModal(null)} stats={state.stats} today={puzzleNumber} highlight={highlight} />
       <SettingsModal open={modal === 'settings'} onClose={() => setModal(null)} settings={state.settings} onChange={onSettings} />
     </div>
-  );
-}
-
-function Placeholder({
-  status,
-  number,
-  date,
-  onRetry,
-}: {
-  status: 'loading' | 'none' | 'offline';
-  number: number | null;
-  date: string;
-  onRetry: () => void;
-}) {
-  if (status === 'loading') {
-    return (
-      <Camera number={number} date={date} status="Focusing…">
-        <div className="viewfinder is-loading" role="status">
-          <span className="reticle" />
-          <span className="sr-only">Focusing…</span>
-        </div>
-      </Camera>
-    );
-  }
-  return (
-    <Camera number={number} date={date}>
-      <div className="viewfinder is-empty">
-        {status === 'none' ? (
-          <div className="viewfinder-message">
-            <h2>Back tomorrow</h2>
-            <p>There’s no close call for today. Check again after midnight.</p>
-          </div>
-        ) : (
-          <div className="viewfinder-message">
-            <h2>No connection</h2>
-            <p>Close Call needs the network once a day to collect today’s photo.</p>
-            <button className="button button-light" type="button" onClick={onRetry}>
-              Try again
-            </button>
-          </div>
-        )}
-      </div>
-    </Camera>
   );
 }

@@ -1,0 +1,34 @@
+namespace boundary
+
+// The only door between Blood and the browser. JSON in, JSON out, nothing kept between calls.
+
+@derive(std.Json)
+pub struct Call {
+    /// The round as JSON, handed back untouched; empty starts a new one.
+    pub state: str
+    pub event: round.Event
+    pub puzzle: rules.Puzzle
+}
+
+@derive(std.Json)
+pub struct Reply {
+    pub state: str
+    pub beat: str
+    pub say: str
+    pub screen: round.Screen
+}
+
+pub fn answer(c: Call) -> Reply fails { std.json.Bad } {
+    let s = if c.state.is_empty() { round.State {} } else { std.json.decode<round.State>(c.state)? }
+    let did = round.update(mut s, c.event, c.puzzle)
+    Reply { state: std.json.encode(s), beat: did.beat.clone(), say: did.say.clone(), screen: round.view(s, c.puzzle) }
+}
+
+/// Writes the reply into `out` and returns its length, or 0 when the call was malformed or `out` too small.
+@export("step") pub fn step(input: [u8], mut out: [u8]) -> u32 {
+    let text = std.text.from_utf8_slice(input) catch { std.Malformed { .. } => return 0 }
+    let reply = try { std.json.encode(answer(std.json.decode<Call>(text)?)?) } catch { std.json.Bad { .. } => return 0 }
+    if reply.len() > out.len() { return 0 }
+    for i in 0..reply.len() { out[i] = reply.byte(i) }
+    reply.len().to_u32()
+}

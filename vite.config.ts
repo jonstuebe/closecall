@@ -9,7 +9,7 @@ import pkg from './package.json' with { type: 'json' };
 import puzzles from './worker/puzzles.json' with { type: 'json' };
 import { RUNWAY_WARNING_DAYS, parseDateKey, puzzleNumber } from './worker/puzzles.ts';
 
-const THEME_COLOR = '#10161b';
+const THEME_COLOR = '#0a0d17';
 
 export default defineConfig({
   define: {
@@ -42,7 +42,7 @@ export default defineConfig({
       },
       workbox: {
         // Photos are deliberately left out: precaching them would ship every answer.
-        globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}', 'icons/*.png', '**/bricolage-grotesque-latin-wght-normal-*.woff2'],
+        globPatterns: ['**/*.{js,css,html,svg,json,webmanifest,wasm}', 'icons/*.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,

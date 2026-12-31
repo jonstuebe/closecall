@@ -1,0 +1,90 @@
+namespace round
+
+fn panda() -> rules.Puzzle {
+    rules.Puzzle {
+        number: 25, date: "d", display: "a red panda", accept: ["red panda", "fox", "giraffe"], credit: "c"
+        zooms: [8.0, 5.5, 3.8, 2.6, 1.7, 1.0], fact: "f"
+    }
+}
+
+fn type_in(mut s: State, text: str) {
+    let _ = update(mut s, Event { kind: "input", text: text.clone(), folded: text.clone() }, panda())
+}
+
+fn guess(mut s: State, text: str) -> Outcome {
+    type_in(mut s, text)
+    update(mut s, Event { kind: "guess", text: text.clone() }, panda())
+}
+
+test "normalize drops accents' marks, punctuation, extra spaces and one article" {
+    assert rules.normalize("  the  red-panda! ") == "redpanda"
+    assert rules.normalize("a red  panda") == "red panda"
+    assert rules.normalize("anteater") == "anteater"
+    assert rules.normalize("the a fox") == "a fox"
+}
+
+test "plurals follow the live rule: es before s, once" {
+    assert rules.is_correct("foxes", panda())
+    assert rules.is_correct("red pandas", panda())
+    assert !rules.is_correct("giraffes", panda())
+    assert !rules.is_correct("panda", panda())
+}
+
+test "suggestions: prefixes, then later words, then typos, five at most, never a spent guess" {
+    assert rules.suggest("li", []) == ["lion", "lizard", "sea lion"]
+    assert rules.suggest("girafe", [])[0] == "giraffe"
+    assert rules.suggest("c", []).len() == 5
+    assert !rules.suggest("li", [rules.Try { kind: "miss", text: "lion", key: "lion" }]).contains("lion")
+}
+
+test "a miss and a zoom-out each cost one Try and move one step down the ladder" {
+    let s = State {}
+    assert view(s, panda()).zoom == 8.0
+    assert guess(mut s, "cat").beat == "miss"
+    assert view(s, panda()).zoom == 5.5 && s.text.is_empty()
+    assert update(mut s, Event { kind: "skip" }, panda()).say == "Zooming out."
+    let now = view(s, panda())
+    assert now.zoom == 3.8 && now.status == "Try 3 of 6"
+    assert now.log[1].text == "Zoomed out" && now.log[1].zoom == "5.5×"
+}
+
+test "empty and repeated guesses are refused for free and keep the field" {
+    let s = State {}
+    assert guess(mut s, " ! ").beat == "refused"
+    assert s.hint == "Type an animal, or zoom out without guessing." && s.tries.len() == 0
+    guess(mut s, "cat")
+    assert guess(mut s, "the cat").beat == "refused"
+    assert s.hint == "You already tried that one." && s.tries.len() == 1 && s.text == "the cat"
+}
+
+test "a right guess wins on the spot and the answer stays off the screen until then" {
+    let s = State {}
+    guess(mut s, "cat")
+    assert view(s, panda()).ending.title.is_empty() && !view(s, panda()).alt.contains("panda")
+    assert guess(mut s, "red panda").beat == "hit"
+    let end = view(s, panda())
+    assert end.phase == "won" && end.zoom == 1.0 && end.ending.title == "A red panda!"
+    assert end.ending.share == "Close Call #25 2/6\n\n🔍 🟥🟩⬛⬛⬛⬛\n\nclosecall.jonstuebe.com"
+    assert update(mut s, Event { kind: "skip" }, panda()).beat.is_empty() && s.tries.len() == 2
+}
+
+test "the sixth Try loses, even as a zoom-out" {
+    let s = State {}
+    for name in ["cat", "dog", "cow", "pig", "owl"] { guess(mut s, name) }
+    assert s.status == "playing"
+    update(mut s, Event { kind: "skip" }, panda())
+    let end = view(s, panda())
+    assert end.phase == "lost" && end.ending.title == "It was a red panda."
+    assert end.ending.share.contains(" X/6") && end.ending.share.contains("🟥🟥🟥🟥🟥⬜")
+}
+
+test "arrow keys walk the suggestions both ways and wrap; picking fills without submitting" {
+    let s = State {}
+    type_in(mut s, "li")
+    update(mut s, Event { kind: "up" }, panda())
+    assert s.active == 2
+    update(mut s, Event { kind: "down" }, panda())
+    assert s.active == 0
+    update(mut s, Event { kind: "pick", n: 2 }, panda())
+    assert s.text == "sea lion" && s.items.is_empty() && s.tries.len() == 0
+}
