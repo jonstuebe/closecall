@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { closeStats, guess, openGame, pageErrors, phoneKeyboard, stubPuzzle } from './helpers';
 
+// Chrome now and then ignores every simulated wheel in a window, on a blank page too. A new window puts it right.
+test.describe.configure({ retries: 2 });
+
 test.beforeEach(async ({ page }) => stubPuzzle(page));
 
 const box = async (page: Page, what: string) => (await page.locator(what).boundingBox())!;
@@ -94,6 +97,29 @@ test('pinching magnifies the page without moving anything, and a finger can look
   const { top } = await view();
   await cdp.send('Input.synthesizeScrollGesture', { x: 200, y: 400, yDistance: -150, gestureSourceType: 'touch' });
   await expect.poll(async () => (await view()).top).toBeGreaterThan(top + 30);
+});
+
+test('a magnified short screen can be dragged sideways @mobile', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Touch screens only');
+  await page.setViewportSize({ width: 320, height: 256 });
+  await openGame(page);
+  await expect(page.locator('.game')).toHaveAttribute('data-short');
+  const left = () => page.evaluate(() => visualViewport!.pageLeft);
+  const cdp = await page.context().newCDPSession(page);
+  // Set outright, and dragged with real touches: synthesized pinches and scrolls vary from run to run.
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+  await expect(page.locator('.game')).toHaveAttribute('data-magnified');
+  await page.waitForTimeout(500);
+  const before = await left();
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y: 77 }] });
+  await touch('touchStart', 160);
+  for (let x = 152; x >= 64; x -= 8) {
+    await touch('touchMove', x);
+    await page.waitForTimeout(16);
+  }
+  await touch('touchEnd');
+  await expect.poll(left).toBeGreaterThan(before + 30);
 });
 
 const LONG = 'mammoth '.repeat(7).trim(); // wider than the row on any screen

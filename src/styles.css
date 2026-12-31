@@ -43,8 +43,8 @@ h2:is(:focus, :focus-visible) { outline: none; } /* focused by script, for scree
   touch-action: pinch-zoom;
 }
 /* Too short for everything, even with the lens at its smallest: the column scrolls. */
-.game[data-phase='playing'][data-short] { overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
-.game[data-magnified] { touch-action: manipulation; } /* one finger looks around the magnified page */
+.game[data-short] { overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
+.game[data-magnified] { touch-action: manipulation; overscroll-behavior: auto; } /* one finger looks around the magnified page */
 .glass { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fx { inset: 0; pointer-events: none; z-index: 6; }
 .game[data-phase='playing'] > :is(.glass, .fx) { position: fixed; top: var(--top, 0px); height: 100lvh; }

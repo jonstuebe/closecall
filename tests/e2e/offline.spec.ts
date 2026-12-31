@@ -55,6 +55,19 @@ test('today’s photo is there offline, even after a single visit', async ({ pag
   await expect.poll(() => page.locator('.view img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1024);
 });
 
+test('the service worker keeps each new photo once it is in control', async ({ page }) => {
+  await stubPuzzle(page);
+  await openGame(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  // One the page itself never asked to keep.
+  const photo = '/photos/aad88ac752889eb1.jpg';
+  await page.evaluate((path) => fetch(path), photo);
+  await expect.poll(() => page.evaluate(async (path) => !!(await caches.match(path)), photo)).toBe(true);
+});
+
 test('a web page sent in place of a missing photo is never kept as the photo', async ({ page }) => {
   const file = 'gone.jpg'; // the site answers an unknown address with its home page, and calls it a success
   await stubPuzzle(page, 1, { ...TEST_PUZZLE, photo: { ...TEST_PUZZLE.photo, file } });
