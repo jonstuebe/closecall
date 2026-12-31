@@ -24,11 +24,17 @@ const isDay = () => (document.documentElement.dataset.theme ?? (dark.matches ? '
 const bloop = (from, to, long = 0.12, gain = 0.14, delay = 0) => tone(from, long, gain, { to, delay });
 
 function rect(ui, el) {
-  const a = el.getBoundingClientRect(), o = (ui.o ??= ui.main.getBoundingClientRect());
+  const a = el.getBoundingClientRect(), o = (ui.o ??= ui.fx.getBoundingClientRect());
   return { x: a.x - o.x, y: a.y - o.y, w: a.width, h: a.height };
 }
 
-/** The mesh right now. It always drifts; a Try sends it surging, and a loss drains some of its colour. */
+/** Suggestions and guesses scroll sideways in their rows: the glass under one stops where its row does, or runs off the screen. */
+function within(b, row, width) {
+  const left = row.x > 0 ? Math.max(b.x, row.x) : b.x, end = row.x + row.w, right = end < width ? Math.min(b.x + b.w, end) : b.x + b.w;
+  return { ...b, x: left, w: right - left };
+}
+
+/** The mesh right now. It drifts while anyone's looking; a Try sends it surging, and a loss drains some of its colour. */
 function mesh(l, dt) {
   const pace = l.glass.pace;
   if (!calm.matches) l.time += dt * (pace * pace * (3 - 2 * pace) + l.surge.x * 9);
@@ -48,11 +54,11 @@ function scene(ui, dt) {
   if (!main.isConnected) return null;
   const rest = blend(...PANE, l.day.x), lit = blend(...LIT, l.day.x);
   const playing = main.dataset.phase === 'playing';
-  ui.o = main.getBoundingClientRect();
+  ui.o = ui.fx.getBoundingClientRect(); // the same box as the canvas, which stays put when a short screen scrolls
   const stage = rect(ui, ui.stage), half = stage.w / 2, R = half * l.size.x, w = l.wob.x;
   const c = l.centre = { x: stage.x + half, y: stage.y + half, R };
-  const boxes = [], pane = (el, fill, r, goo = 0) => {
-    const b = rect(ui, el);
+  const boxes = [], pane = (el, fill, r, goo = 0, row = null) => {
+    const b = row ? within(rect(ui, el), row, ui.canvas.clientWidth) : rect(ui, el);
     if (b.w > 2 && b.h > 2) boxes.push({ ...b, r, goo, fill });
     return b;
   };
@@ -67,13 +73,17 @@ function scene(ui, dt) {
     pane(ui.skip, rest, 40, 10);
     const g = rect(ui, ui.go);
     send = [g.x + g.w / 2, g.y + g.h / 2, g.w / 2, g.h / 2];
-    for (const li of ui.list.children) pane(li, li.getAttribute('aria-selected') === 'true' ? BLUE : rest, 40, 4);
+    const row = rect(ui, ui.list);
+    for (const li of ui.list.children) pane(li, li.getAttribute('aria-selected') === 'true' ? BLUE : rest, 40, 4, row);
   } else {
     pane(ui.$('.fact'), rest, 26);
     pane(ui.share, BLUE, 40);
   }
   pane(ui.$('.status'), rest, 40);
-  if (!playing || main.dataset.shelf === 'log') for (const li of ui.log.children) if (li.style.visibility !== 'hidden') pane(li, rest, 40, 4);
+  if (!playing || main.dataset.shelf === 'log') {
+    const row = playing ? rect(ui, ui.log) : null;
+    for (const li of ui.log.children) if (li.style.visibility !== 'hidden') pane(li, rest, 40, 4, row);
+  }
   // A refused guess strains at the field's surface and is pulled back in.
   if (l.strain.x > 0.5) { const b = rect(ui, ui.slot); boxes.push({ x: b.x + b.w * 0.18, w: b.w * 0.64, y: b.y - l.strain.x, h: b.h, r: 30, goo: 30, fill: rest }); }
   if (l.drop) { const d = l.drop, W = d.w * d.k * (1 - d.long * 0.18), H = d.h * d.k * (1 + d.long * 0.3); boxes.push({ x: d.x - W / 2, y: d.y - H / 2, w: W, h: H, r: 40, goo: d.goo, fill: blend(rest, RED, d.red) }); }
@@ -115,8 +125,9 @@ function bead(ui, word) {
   const el = document.createElement('div'), s = rect(ui, ui.slot);
   el.className = 'bead';
   el.textContent = word;
+  el.style.maxWidth = s.w + 'px';
   ui.fx.append(el);
-  const w = Math.min(s.w, el.offsetWidth);
+  const w = el.offsetWidth;
   const d = { el, w, h: 44, x: s.x + w / 2, y: s.y + s.h / 2, k: 1, long: 0, goo: 26, red: 0, turn: 0 };
   d.put = () => { el.style.transform = `translate(${d.x}px,${d.y}px) translate(-50%,-50%) rotate(${d.turn}deg) scale(${d.k})`; wake(ui, 200); };
   d.end = () => { el.remove(); if (ui.l.drop === d) ui.l.drop = null; wake(ui, 200); };
@@ -219,7 +230,7 @@ export default {
     l.themed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     l.resize = new ResizeObserver(() => wake(ui, 100));
     l.resize.observe(over);
-    ui.list.addEventListener('scroll', () => wake(ui, 100));
+    for (const row of [ui.list, ui.log, over]) row.addEventListener('scroll', () => wake(ui, 100));
     // Light follows the pointer round the rim; the lens itself gives under a touch.
     over.addEventListener('pointermove', (e) => {
       if (!l.centre || calm.matches) return;

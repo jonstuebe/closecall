@@ -25,7 +25,8 @@ Node 26 (`mise.toml`). The first `npm install` may ask you to approve native ins
 npm test             # Vitest: the compiled Blood rules, date keys across time zones/DST, the Worker's date gate,
                      # puzzle fetch/cache, sharing, storage and streaks
 npm run test:e2e     # Playwright in your installed Chrome: plays to a win and a loss, the on-screen keyboard, offline,
-                     # a late photo, a lost graphics context, reduced motion, theming, axe accessibility
+                     # a late photo, a lost graphics context, short screens, pinch-zoom, reduced motion, theming,
+                     # axe accessibility
 ```
 
 ## Rules

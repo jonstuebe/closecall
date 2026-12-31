@@ -29,7 +29,7 @@ const SKELETON = `
 <div class="scale" aria-hidden="true"></div>
 <ol class="log" aria-label="Your guesses"></ol>
 <div class="shelf"><ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul><p class="hint" role="status"></p></div>
-<div class="dock"><form class="guess" autocomplete="off"><label class="sr" for="guess">Your guess</label><div class="slot"><input id="guess" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Which animal is it?" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div><button class="go" type="submit" aria-label="Guess">${SEND}</button></form>
+<div class="dock"><form class="guess" autocomplete="off"><label class="sr" for="guess">Your guess</label><div class="slot"><input id="guess" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Which animal is it?" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60"></div><button class="go" type="submit" aria-label="Guess">${SEND}</button></form>
 <button class="skip" type="button" aria-label="Zoom out without guessing">${ZOOM_OUT}<span>Zoom out without guessing</span></button></div>
 <section class="result" hidden><h2 tabindex="-1"></h2><p class="sub"></p><aside class="fact"><h3>Did you know?</h3><p></p></aside><button class="share" type="button">${SHARE}<span>Share</span></button><textarea class="manual" readonly aria-label="Your result to copy" hidden></textarea><p class="credit"></p><p class="countdown"><span>Next photo in</span> <time></time></p></section>
 <div class="fx" aria-hidden="true"></div>
@@ -79,6 +79,7 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     tick();
   };
 
+  const sized = new ResizeObserver(() => newest());
   ui.lens = new Lens(ui.view, ui.img, ui.deal);
   const { screen } = call({ kind: 'show' });
   ui.lens.limit = ui.lens.z = screen.zoom;
@@ -138,8 +139,17 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
       li.querySelector('.t').textContent = row.text;
       log.append(li);
     });
+    newest();
     look.draw?.(ui, s);
     ui.screen = s;
+  }
+
+  /** Brings the latest guess into view, and lets the arrow keys reach the rest when they don't all fit. */
+  function newest() {
+    const { log } = ui, more = log.scrollWidth - log.clientWidth;
+    log.scrollLeft = more;
+    if (more > 1) log.tabIndex = 0;
+    else log.removeAttribute('tabindex');
   }
 
   function reveal(s) {
@@ -227,6 +237,14 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     // Coming back to a half-typed guess brings its suggestions back too.
     input.addEventListener('focus', () => input.value && !input.readOnly && act({ kind: 'input', text: input.value, folded: fold(input.value) }));
     input.addEventListener('blur', () => setTimeout(() => main.isConnected && document.activeElement !== input && act({ kind: 'close' }), 120));
+    // The log scrolls sideways by touch and arrow keys already; a mouse has a wheel, or can drag it.
+    ui.log.addEventListener('wheel', (e) => {
+      if (ui.log.scrollWidth <= ui.log.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      ui.log.scrollLeft += e.deltaY * (e.deltaMode ? 16 : 1);
+    }, { passive: false });
+    ui.log.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && e.buttons === 1) ui.log.scrollLeft -= e.movementX; });
+    sized.observe(ui.log);
     press(go, (x) => look.press.go(ui, x));
     press(skip, (x) => look.press.skip(ui, x));
     press(share, (x) => look.press.share(ui, x));
@@ -252,6 +270,7 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     clearInterval(clock);
     settle();
     drop();
+    sized.disconnect();
     ui.lens.stop();
     ui.keyboard.stop();
     look.stop(ui);
