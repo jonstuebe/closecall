@@ -65,14 +65,19 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     form: $('.guess'), slot: $('.slot'), input: $('input'), go: $('.go'), list: $('.suggestions'), hint: $('.hint'), skip: $('.skip'),
     log: $('.log'), result: $('.result'), title: $('h2'), share: $('.share'), fx: $('.fx'), $,
   };
-  const midnight = nextLocalMidnight(new Date()).getTime();
-  const tick = () => {
-    put($('time'), formatDuration(midnight - Date.now()));
-    if (Date.now() < midnight) return;
-    clearInterval(clock);
-    onExpire();
+  // Only a finished round runs out at midnight: one still being played is the player's to finish.
+  let clock = 0;
+  const countDown = () => {
+    const midnight = nextLocalMidnight(new Date()).getTime();
+    const tick = () => {
+      put($('time'), formatDuration(midnight - Date.now()));
+      if (Date.now() < midnight) return;
+      clearInterval(clock);
+      onExpire();
+    };
+    clock = setInterval(tick, 1000);
+    tick();
   };
-  const clock = setInterval(tick, 1000);
 
   ui.lens = new Lens(ui.view, ui.img, ui.deal);
   const { screen } = call({ kind: 'show' });
@@ -146,7 +151,7 @@ export function startRound(root, { rules, puzzle, photo, focus, src, record, onR
     put($('.fact p'), s.ending.fact);
     $('.fact').hidden = !s.ending.fact;
     put($('.credit'), s.ending.credit);
-    tick();
+    countDown();
   }
 
   /* ---------- playing ---------- */

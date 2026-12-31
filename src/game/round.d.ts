@@ -12,7 +12,7 @@ export interface RoundOptions {
   /** After every spent Try, as soon as it's spent: before the animation that tells the player. */
   onRecord: (record: PuzzleRecord) => void;
   onToast: (message: string) => void;
-  /** Once, at the next local midnight. */
+  /** Once, when a finished round reaches the next local midnight. */
   onExpire: () => void;
 }
 

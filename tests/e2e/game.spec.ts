@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { captureShare, closeStats, guess, openGame, stubPuzzle } from './helpers';
+import { captureShare, closeStats, guess, openGame, stubPuzzle, TEST_PUZZLE } from './helpers';
 
 test.beforeEach(async ({ page }) => stubPuzzle(page));
 
@@ -137,4 +137,47 @@ test('a guess mid-animation still counts, and a reload keeps it', async ({ page 
   }
   await page.reload();
   await expect(page.getByText('Try 4 of 6')).toBeVisible();
+});
+
+test('midnight waits for a round in play, then moves on from a finished one', async ({ page }) => {
+  await page.unroute('**/api/puzzle/*');
+  await page.route('**/api/puzzle/*', (route) => {
+    const number = Number(route.request().url().slice(-2)); // the 10th is No. 10
+    return route.fulfill({ json: { number, puzzle: TEST_PUZZLE } });
+  });
+  await page.clock.install({ time: new Date(2026, 0, 10, 23, 59, 40) });
+  await openGame(page);
+  await guess(page, 'fox');
+  await page.clock.runFor(30_000);
+  await expect(page.getByText('No. 10')).toBeVisible();
+  await expect(page.getByText('Try 2 of 6')).toBeVisible();
+
+  await guess(page, 'raccoon');
+  await page.clock.runFor(3000);
+  await expect(page.getByRole('heading', { name: 'A raccoon!' })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('closecall:v1')!).stats)).toMatchObject({ played: 1, currentStreak: 1, lastPuzzle: 10 });
+
+  await page.clock.fastForward('24:00:00');
+  await page.clock.runFor(2000);
+  await expect(page.getByText('No. 12')).toBeVisible();
+  await expect(page.getByText('Try 1 of 6')).toBeVisible();
+});
+
+test('coming back to the page after midnight brings the new puzzle, as it always has', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 0, 10, 23, 59, 40) });
+  const asked: string[] = [];
+  page.on('request', (r) => r.url().includes('/api/puzzle/') && asked.push(r.url().slice(-10)));
+  await openGame(page);
+  await page.clock.runFor(30_000);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect.poll(() => asked).toEqual(['2026-01-10', '2026-01-11']);
+});
+
+test('statistics don’t push in over settings', async ({ page }) => {
+  await openGame(page);
+  await guess(page, 'raccoon');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.waitForTimeout(5000);
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Statistics' })).toBeHidden();
 });
