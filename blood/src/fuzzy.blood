@@ -1,0 +1,146 @@
+namespace fuzzy
+
+// The part of Fuse.js 7.5 that autocomplete leans on for typos ("girafe"): its Bitap
+// search with threshold 0.4, location 0 and distance 5, and its shorter-names-first tiebreak.
+
+const THRESHOLD: f64 = 0.4
+const DISTANCE: f64 = 5.0
+/// Fuse works in 32-bit words and searches longer patterns in chunks.
+const WORD: u64 = 32
+const BITS: u64 = 4294967295
+
+struct Hit {
+    name: str
+    score: f64
+}
+
+@derive(Copy)
+struct Match {
+    found: bool
+    score: f64
+}
+
+pub fn search(q: str, names: Vec<str>) -> Vec<str> {
+    let hits: Vec<Hit> = []
+    for name in names {
+        let m = match_name(name, q)
+        if m.found {
+            // A name's words dilute its score: 1 / sqrt(words), to three places.
+            let words = name.split(" ").len().to_f64()
+            let norm = std.f64.round(1000.0 / std.f64.pow(words, 0.5)) / 1000.0
+            hits.push(Hit { name: name.clone(), score: std.f64.pow(m.score, norm) })
+        }
+    }
+    // Insertion keeps equal scores in vocabulary order.
+    let out: Vec<Hit> = []
+    for h in hits {
+        let at: u64 = 0
+        while at < out.len() && out[at].score <= h.score { at += 1 }
+        let next: Vec<Hit> = []
+        for i in 0..at { next.push(out[i].clone()) }
+        next.push(h.clone())
+        for i in at..out.len() { next.push(out[i].clone()) }
+        out = next
+    }
+    [h.name.clone() for h in out]
+}
+
+priv fn match_name(text: str, q: str) -> Match {
+    if q.len() <= WORD { return bitap(text, q, 0) }
+    let total: f64 = 0.0
+    let found = false
+    let chunks: f64 = 0.0
+    let start: u64 = 0
+    while start < q.len() {
+        let from = if start + WORD > q.len() { q.len() - WORD } else { start }
+        let m = bitap(text, q[from..from + WORD], from)
+        found = found || m.found
+        total += m.score
+        chunks += 1.0
+        start += WORD
+    }
+    Match { found, score: if found { total / chunks } else { 1.0 } }
+}
+
+priv fn score(errors: u64, size: u64, expected: u64, at: u64) -> f64 {
+    let away = if at > expected { at - expected } else { expected - at }
+    errors.to_f64() / size.to_f64() + away.to_f64() / DISTANCE
+}
+
+priv fn letter_mask(q: str, c: u8) -> u64 {
+    let mask: u64 = 0
+    for i in 0..q.len() {
+        if q.byte(i) == c { mask |= bit(q.len() - i - 1) }
+    }
+    mask
+}
+
+priv fn bit(n: u64) -> u64 {
+    let b: u64 = 1
+    for _ in 0..n { b *= 2 }
+    b
+}
+
+priv fn up(x: u64) -> u64 { (x * 2) & BITS }
+
+priv fn bitap(text: str, q: str, location: u64) -> Match {
+    let size = q.len()
+    let expected = std.num.min(location, text.len())
+    let limit = THRESHOLD
+    // An exact find tightens the limit before the fuzzy pass.
+    let from = expected
+    while from + size <= text.len() {
+        if text[from..from + size] == q {
+            limit = std.f64.min(score(0, size, expected, from), limit)
+            from += size
+        } else {
+            from += 1
+        }
+    }
+    let found = false
+    let final_score: f64 = 1.0
+    let last: Vec<u64> = []
+    let reach = size + text.len()
+    let top = bit(size - 1)
+    for errors in 0..size {
+        // How far out a match with this many errors could still pass.
+        let near: u64 = 0
+        let mid = reach
+        while near < mid {
+            if score(errors, size, expected, expected + mid) <= limit { near = mid } else { reach = mid }
+            mid = (reach - near) / 2 + near
+        }
+        reach = mid
+        let start = if expected + 1 > mid + 1 { expected - mid + 1 } else { 1 }
+        let finish = std.num.min(expected + mid, text.len()) + size
+        let row: Vec<u64> = Vec.filled(finish + 2, 0)
+        row[finish + 1] = bit(errors) - 1
+        let j = finish
+        while j >= start && j > 0 {
+            let at = j - 1
+            let letter = if at < text.len() { letter_mask(q, text.byte(at)) } else { 0 }
+            let bits = (up(row[j + 1]) | 1) & letter
+            if errors > 0 {
+                let above = cell(last, j + 1)
+                bits |= up(above | cell(last, j)) | 1 | above
+            }
+            row[j] = bits
+            if bits & top != 0 {
+                final_score = score(errors, size, expected, at)
+                if final_score <= limit {
+                    limit = final_score
+                    found = true
+                    if at <= expected { break }
+                    start = if 2 * expected > at + 1 { 2 * expected - at } else { 1 }
+                }
+            }
+            j -= 1
+        }
+        if score(errors + 1, size, expected, expected) > limit { break }
+        last = row
+    }
+    Match { found, score: std.f64.max(0.001, final_score) }
+}
+
+/// Past the end of the row above, JavaScript reads undefined, which counts as no bits.
+priv fn cell(row: Vec<u64>, i: u64) -> u64 { if i < row.len() { row[i] } else { 0 } }

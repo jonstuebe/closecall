@@ -28,7 +28,7 @@ The point of a Photo the Viewfinder stays pinned to as it zooms out, as a fracti
 _Avoid_: Centre, crop, anchor
 
 **Viewfinder**:
-The square camera frame the Photo is seen through.
+The square of the Photo a Try can see, drawn as a round magnifying glass until the reveal.
 _Avoid_: Canvas, image area
 
 **Photo**:

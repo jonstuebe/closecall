@@ -39,3 +39,42 @@ export async function closeStats(page: Page): Promise<void> {
   await dialog.getByRole('button', { name: 'Close' }).click();
   await dialog.waitFor({ state: 'hidden' });
 }
+
+/** Stands in for the clipboard and hides the share sheet, so a run never touches the computer's own. Call before opening the page. */
+export async function captureShare(page: Page): Promise<() => Promise<string>> {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => void Object.assign(window, { copied: text }) } });
+  });
+  return async () => {
+    await page.getByText('Copied results to clipboard').waitFor();
+    return page.evaluate(() => (window as unknown as { copied: string }).copied);
+  };
+}
+
+/** A phone's keyboard as Safari reports it: the visible part of the page shrinks, but only once it has finished opening. */
+export async function phoneKeyboard(page: Page, keyboard: number): Promise<void> {
+  await page.addInitScript((size) => {
+    let up = false;
+    const viewport = Object.assign(new EventTarget(), { width: innerWidth, offsetTop: 0, offsetLeft: 0, scale: 1 });
+    Object.defineProperty(viewport, 'height', { get: () => innerHeight - (up ? size : 0) });
+    Object.defineProperty(window, 'visualViewport', { value: viewport });
+    let timer = 0;
+    const to = (open: boolean) => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        up = open;
+        viewport.dispatchEvent(new Event('resize'));
+      }, 380);
+    };
+    addEventListener('focusin', (e) => (e.target as Element).matches('#guess') && to(true));
+    addEventListener('focusout', () => to(false));
+  }, keyboard);
+}
+
+/** Collects anything the page throws. */
+export function pageErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  return errors;
+}

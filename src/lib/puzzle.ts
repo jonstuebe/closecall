@@ -23,3 +23,9 @@ export function nextLocalMidnight(now: Date): Date {
 export function formatPuzzleDate(date: Date): string {
   return date.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 }
+
+/** `07:05:09`, never below zero. */
+export function formatDuration(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return [total / 3600, (total % 3600) / 60, total % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
+}

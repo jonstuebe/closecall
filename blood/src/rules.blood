@@ -1,0 +1,117 @@
+namespace rules
+
+// The rules of the game. tests/unit/rules.test.ts runs them as the page does, compiled to wasm.
+
+pub const MAX_TRIES: u64 = 6
+pub const MAX_SUGGESTIONS: u64 = 5
+const GAME_URL: str = "closecall.jonstuebe.com"
+
+@derive(std.Json)
+pub struct Puzzle {
+    pub number: u64
+    pub date: str
+    pub display: str
+    pub accept: Vec<str>
+    pub credit: str
+    pub zooms: Vec<f64>
+    pub fact: str
+}
+
+/// One spent Try. `kind` is hit, miss or skip; `key` is the guess as the rules compare it.
+@derive(std.Json)
+pub struct Try {
+    pub kind: str
+    pub text: str = ""
+    pub key: str = ""
+}
+
+const LETTERS: str = "abcdefghijklmnopqrstuvwxyz"
+
+/// Letters and single spaces, one leading article dropped. The host has already lowercased the
+/// text and split accents off their letters (Unicode NFKD), which Blood's std can't do.
+pub fn normalize(folded: str) -> str {
+    let out = ""
+    let gap = false
+    for i in 0..folded.len() {
+        let c = folded.byte(i)
+        if c == ' ' {
+            gap = out.len() > 0
+        } else if c >= 'a' && c <= 'z' {
+            if gap { out.push(" ") }
+            gap = false
+            let n = (c - 'a').to_u64()
+            out.push(LETTERS[n..n + 1])
+        }
+    }
+    for article in ["an ", "a ", "the "] {
+        if out.starts_with(article) { return out[article.len()..] }
+    }
+    out
+}
+
+/// True when a normalized guess names the animal. An ending is dropped once and
+/// "es" goes before "s", so "foxes" counts for fox but "giraffes" doesn't count for giraffe.
+pub fn is_correct(key: str, p: Puzzle) -> bool {
+    if key.is_empty() { return false }
+    if p.accept.contains(key) { return true }
+    if key.ends_with("es") { return p.accept.contains(key[0..key.len() - 2]) }
+    key.ends_with("s") && p.accept.contains(key[0..key.len() - 1])
+}
+
+/// Zoom-outs never count as tried.
+pub fn already_tried(key: str, tries: Vec<Try>) -> bool {
+    for t in tries {
+        if t.kind != "skip" && t.key == key { return true }
+    }
+    false
+}
+
+/// The zoom in force on a Try: past the last one it's always the whole Photo.
+pub fn zoom_for_try(p: Puzzle, index: u64) -> f64 {
+    if index >= MAX_TRIES || index >= p.zooms.len() { 1.0 } else { p.zooms[index] }
+}
+
+priv fn word_starts(name: str, q: str) -> bool {
+    for word in name.split(" ") {
+        if word.starts_with(q) { return true }
+    }
+    false
+}
+
+/// Names starting with the query, then names with a later word that does; near misses only when
+/// neither finds anything. The query itself and spent guesses are dropped.
+pub fn suggest(q: str, tries: Vec<Try>) -> Vec<str> {
+    let found: Vec<str> = []
+    if q.is_empty() { return found }
+    let names = ANIMALS.split(",")
+    for name in names { if name.starts_with(q) { found.push(name.clone()) } }
+    for name in names { if !name.starts_with(q) && word_starts(name, q) { found.push(name.clone()) } }
+    if found.is_empty() { found = fuzzy.search(q, names) }
+    let out: Vec<str> = []
+    for name in found {
+        if name != q && !already_tried(name, tries) && out.len() < MAX_SUGGESTIONS { out.push(name.clone()) }
+    }
+    out
+}
+
+/// `8×`, `5.5×`.
+pub fn zoom_label(z: f64) -> str {
+    let tenths = std.f64.round(z * 10.0).to_u64()
+    if tenths % 10 == 0 { "${tenths / 10}×" } else { "${tenths / 10}.${tenths % 10}×" }
+}
+
+/// The spoiler-free row, padded to six.
+pub fn result_line(tries: Vec<Try>) -> str {
+    let out = ""
+    for t in tries { out.push(match t.kind { "hit" => "🟩", "miss" => "🟥", _ => "⬜" }) }
+    for _ in tries.len()..MAX_TRIES { out.push("⬛") }
+    out
+}
+
+pub fn share_text(number: u64, tries: Vec<Try>, won: bool) -> str {
+    let score = if won { "${tries.len()}" } else { "X" }
+    "Close Call #$number $score/$MAX_TRIES\n\n🔍 ${result_line(tries)}\n\n$GAME_URL"
+}
+
+/// The autocomplete vocabulary, the same list as src/lib/animals.ts (a unit test compares them).
+const ANIMALS: str = "aardvark,alligator,alpaca,anteater,antelope,armadillo,badger,bat,bear,beaver,bee,beetle,bison,boar,buffalo,butterfly,camel,capybara,caribou,cat,caterpillar,chameleon,cheetah,chicken,chimpanzee,chinchilla,chipmunk,cobra,cougar,cow,coyote,crab,crocodile,crow,deer,dingo,dog,dolphin,donkey,dove,dragonfly,duck,eagle,eel,elephant,elk,emu,falcon,ferret,flamingo,fox,frog,gazelle,gecko,gerbil,giraffe,goat,goose,gorilla,grasshopper,guinea pig,hamster,hare,hawk,hedgehog,heron,hippo,horse,hummingbird,hyena,iguana,jaguar,jellyfish,kangaroo,koala,ladybug,lemur,leopard,lion,lizard,llama,lobster,lynx,macaw,mandrill,meerkat,mink,mole,monkey,moose,moth,mouse,octopus,opossum,orangutan,ostrich,otter,owl,ox,panda,panther,parrot,peacock,pelican,penguin,pig,pigeon,platypus,polar bear,porcupine,possum,puma,rabbit,raccoon,rat,raven,red panda,reindeer,rhino,salamander,sea lion,seal,shark,sheep,skunk,sloth,snail,snake,spider,squirrel,starfish,swan,tapir,tiger,toad,tortoise,toucan,turkey,turtle,walrus,warthog,wasp,weasel,whale,wolf,wolverine,wombat,yak,zebra"

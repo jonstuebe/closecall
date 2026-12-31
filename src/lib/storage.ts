@@ -26,6 +26,8 @@ export interface Stats {
 export interface Settings {
   theme: ThemeSetting;
   highContrast: boolean;
+  /** Sound effects and vibration. */
+  sound: boolean;
 }
 
 export interface GameState {
@@ -41,7 +43,7 @@ export function defaultState(): GameState {
   return {
     results: {},
     stats: { played: 0, wins: 0, currentStreak: 0, maxStreak: 0, distribution: Array(DISTRIBUTION_SIZE).fill(0), lastPuzzle: null, lastWon: false },
-    settings: { theme: 'system', highContrast: false },
+    settings: { theme: 'system', highContrast: false, sound: true },
     seenHelp: false,
   };
 }

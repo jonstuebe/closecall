@@ -26,7 +26,7 @@ export function HelpModal({ open, onClose }: { open: boolean; onClose: () => voi
         </span>
       </div>
       <p className="modal-footnote">Everyone gets the same animal each day. Come back tomorrow for the next one.</p>
-      <button className="button button-primary" type="button" onClick={onClose} data-autofocus>
+      <button className="button" type="button" onClick={onClose} data-autofocus>
         Start playing
       </button>
     </Modal>

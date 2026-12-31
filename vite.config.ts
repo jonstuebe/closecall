@@ -9,7 +9,7 @@ import pkg from './package.json' with { type: 'json' };
 import puzzles from './worker/puzzles.json' with { type: 'json' };
 import { RUNWAY_WARNING_DAYS, parseDateKey, puzzleNumber } from './worker/puzzles.ts';
 
-const THEME_COLOR = '#10161b';
+const THEME_COLOR = '#0a0d17';
 
 export default defineConfig({
   define: {
@@ -42,19 +42,21 @@ export default defineConfig({
       },
       workbox: {
         // Photos are deliberately left out: precaching them would ship every answer.
-        globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}', 'icons/*.png', '**/bricolage-grotesque-latin-wght-normal-*.woff2'],
+        globPatterns: ['**/*.{js,css,html,svg,json,webmanifest,wasm}', 'icons/*.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             // Today's photo, cached on first view so the game keeps playing offline.
-            urlPattern: /^\/photos\/.+/,
+            // (A pattern would be tested against the whole address, not the path.)
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/photos/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'closecall-photos',
               expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 7 },
-              cacheableResponse: { statuses: [0, 200] },
+              // The type matters: a missing photo is answered with the home page, and a success status.
+              cacheableResponse: { statuses: [200], headers: { 'Content-Type': 'image/jpeg' } },
             },
           },
         ],

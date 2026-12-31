@@ -48,6 +48,19 @@ export function SettingsModal({ open, onClose, settings, onChange }: SettingsMod
           onChange={(e) => onChange({ ...settings, highContrast: e.target.checked })}
         />
       </div>
+      <div className="setting setting-row">
+        <label htmlFor="sound" className="setting-text">
+          <span className="setting-name">Sound and vibration</span>
+        </label>
+        <input
+          id="sound"
+          type="checkbox"
+          role="switch"
+          className="switch"
+          checked={settings.sound}
+          onChange={(e) => onChange({ ...settings, sound: e.target.checked })}
+        />
+      </div>
       <p className="setting-footer">Close Call v{__APP_VERSION__} · Works offline once loaded</p>
     </Modal>
   );

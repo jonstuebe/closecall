@@ -1028,5 +1028,1026 @@
       1
     ],
     "fact": "American white pelicans don't dive for fish: they work as a team to herd them into the shallows, then scoop them up."
+  },
+  {
+    "id": 36,
+    "answer": "cow",
+    "display": "a cow",
+    "accept": [
+      "cow",
+      "cattle",
+      "fleckvieh",
+      "simmental"
+    ],
+    "photo": {
+      "file": "e984a8551416eb87.jpg",
+      "width": 1600,
+      "height": 1071,
+      "credit": "Cow by Kim Hansen (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.58
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A cow's stomach has four compartments, and it spends around eight hours a day chewing its cud."
+  },
+  {
+    "id": 37,
+    "answer": "bee",
+    "display": "a bee",
+    "accept": [
+      "bee",
+      "honeybee",
+      "honey bee",
+      "western honey bee",
+      "european honey bee"
+    ],
+    "photo": {
+      "file": "2e23e2b78bc2adbb.jpg",
+      "width": 1600,
+      "height": 988,
+      "credit": "Bee by Friedrich Haag (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.48,
+      "y": 0.37
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Honeybees visit around two million flowers to make a single pound of honey."
+  },
+  {
+    "id": 38,
+    "answer": "jaguar",
+    "display": "a jaguar",
+    "accept": [
+      "jaguar"
+    ],
+    "photo": {
+      "file": "bd22109aef4114e7.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Jaguar by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "For its size, the jaguar has the strongest bite of any big cat: strong enough to crack a turtle's shell."
+  },
+  {
+    "id": 39,
+    "answer": "alpaca",
+    "display": "an alpaca",
+    "accept": [
+      "alpaca"
+    ],
+    "photo": {
+      "file": "c44845e1527c6e86.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Alpaca by Dietmar Rabich (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.66,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Alpacas were domesticated from wild vicuñas in the Andes thousands of years ago, bred for their fleece rather than to carry loads like llamas."
+  },
+  {
+    "id": 40,
+    "answer": "macaw",
+    "display": "a macaw",
+    "accept": [
+      "macaw",
+      "scarlet macaw",
+      "parrot"
+    ],
+    "photo": {
+      "file": "fae134d903c891df.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Macaw by Satdeep Gill (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.35
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Scarlet macaws gather at riverbanks to eat clay, which is thought to supply sodium missing from their diet."
+  },
+  {
+    "id": 41,
+    "answer": "octopus",
+    "display": "an octopus",
+    "accept": [
+      "octopus",
+      "common octopus"
+    ],
+    "photo": {
+      "file": "c92997c8892fb290.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Octopus by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "An octopus has three hearts and blue blood."
+  },
+  {
+    "id": 42,
+    "answer": "bear",
+    "display": "a bear",
+    "accept": [
+      "bear",
+      "brown bear",
+      "eurasian brown bear",
+      "grizzly",
+      "grizzly bear"
+    ],
+    "photo": {
+      "file": "5c0b03b5b5c09581.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Bear by Byrdyak (CC BY 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Despite their bulk, brown bears can charge at around 50 km/h (30 mph) over short distances."
+  },
+  {
+    "id": 43,
+    "answer": "hummingbird",
+    "display": "a hummingbird",
+    "accept": [
+      "hummingbird",
+      "fierythroated hummingbird",
+      "fiery throated hummingbird"
+    ],
+    "photo": {
+      "file": "5e4c8ede1d90afa1.jpg",
+      "width": 1280,
+      "height": 1600,
+      "credit": "Hummingbird by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.38,
+      "y": 0.48
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Hummingbirds are the only birds that can fly backwards."
+  },
+  {
+    "id": 44,
+    "answer": "sheep",
+    "display": "a sheep",
+    "accept": [
+      "sheep",
+      "ram",
+      "ewe",
+      "swaledale",
+      "swaledale sheep"
+    ],
+    "photo": {
+      "file": "321f9ddcf4a24fb5.jpg",
+      "width": 1600,
+      "height": 1317,
+      "credit": "Sheep by Diliff (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.3,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Sheep can recognise at least 50 other sheep by their faces, and remember them for two years."
+  },
+  {
+    "id": 45,
+    "answer": "crab",
+    "display": "a crab",
+    "accept": [
+      "crab",
+      "red crab",
+      "christmas island red crab"
+    ],
+    "photo": {
+      "file": "5b2fc3e7c73bf204.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Crab by ChrisBrayPhotography (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Every year tens of millions of Christmas Island red crabs march from the forest to the sea to breed, and roads close to let them pass."
+  },
+  {
+    "id": 46,
+    "answer": "lemur",
+    "display": "a lemur",
+    "accept": [
+      "lemur",
+      "ringtailed lemur",
+      "ring tailed lemur"
+    ],
+    "photo": {
+      "file": "1f8fd6a0864aaa54.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Lemur by Francis C. Franklin (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.3
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Male ring-tailed lemurs have 'stink fights': they rub scent onto their tails and waft it at rivals."
+  },
+  {
+    "id": 47,
+    "answer": "swan",
+    "display": "a swan",
+    "accept": [
+      "swan",
+      "mute swan"
+    ],
+    "photo": {
+      "file": "19f454ab70c1da21.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Swan by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.33,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Mute swans aren't mute: they hiss, grunt and snort, and their wings throb loudly in flight."
+  },
+  {
+    "id": 48,
+    "answer": "warthog",
+    "display": "a warthog",
+    "accept": [
+      "warthog",
+      "common warthog"
+    ],
+    "photo": {
+      "file": "91fb4ae398ef71a4.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Warthog by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Warthogs kneel on padded wrists to graze, and back into their burrows so they face out, tusks first."
+  },
+  {
+    "id": 49,
+    "answer": "starfish",
+    "display": "a starfish",
+    "accept": [
+      "starfish",
+      "sea star",
+      "seastar"
+    ],
+    "photo": {
+      "file": "b9a522ca64975b20.jpg",
+      "width": 1600,
+      "height": 1600,
+      "credit": "Starfish by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.62,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Starfish have no blood: they pump seawater through their bodies instead, and many can regrow a lost arm."
+  },
+  {
+    "id": 50,
+    "answer": "squirrel",
+    "display": "a squirrel",
+    "accept": [
+      "squirrel",
+      "red squirrel",
+      "american red squirrel"
+    ],
+    "photo": {
+      "file": "e0583a921e14efd3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Squirrel by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.25,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Red squirrels stash cones in huge piles called middens, which can hold enough food for more than a year."
+  },
+  {
+    "id": 51,
+    "answer": "eagle",
+    "display": "an eagle",
+    "accept": [
+      "eagle",
+      "bald eagle"
+    ],
+    "photo": {
+      "file": "504f9d1bec64dfd4.jpg",
+      "width": 1600,
+      "height": 1064,
+      "credit": "Eagle by Lewis Hulbert (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Bald eagles aren't bald: the name comes from an old word, 'balde', meaning white."
+  },
+  {
+    "id": 52,
+    "answer": "capybara",
+    "display": "a capybara",
+    "accept": [
+      "capybara"
+    ],
+    "photo": {
+      "file": "47ff3514133b2c7a.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Capybara by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The capybara is the world's largest rodent, and its partly webbed feet make it a strong swimmer."
+  },
+  {
+    "id": 53,
+    "answer": "spider",
+    "display": "a spider",
+    "accept": [
+      "spider",
+      "tarantula",
+      "mexican redknee tarantula",
+      "mexican red knee tarantula",
+      "redkneed tarantula",
+      "red kneed tarantula"
+    ],
+    "photo": {
+      "file": "22ca8cb33330bc9d.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Spider by George Chernilevsky (Public domain)"
+    },
+    "focus": {
+      "x": 0.42,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "When threatened, a tarantula can flick barbed hairs off its abdomen to irritate an attacker's eyes and skin."
+  },
+  {
+    "id": 54,
+    "answer": "polar bear",
+    "display": "a polar bear",
+    "accept": [
+      "polar bear",
+      "ice bear"
+    ],
+    "photo": {
+      "file": "78a5f0dc78c6ff77.jpg",
+      "width": 1600,
+      "height": 900,
+      "credit": "Polar bear by Andreas Weith (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A polar bear's fur isn't really white: each hair is translucent and hollow, and the skin underneath is black."
+  },
+  {
+    "id": 55,
+    "answer": "goat",
+    "display": "a goat",
+    "accept": [
+      "goat",
+      "kid",
+      "baby goat"
+    ],
+    "photo": {
+      "file": "256253860e21bb0d.jpg",
+      "width": 1600,
+      "height": 1024,
+      "credit": "Goat by Béria Lima de Rodríguez (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Goats have rectangular pupils, which give them a wide, panoramic view for spotting predators."
+  },
+  {
+    "id": 56,
+    "answer": "turtle",
+    "display": "a turtle",
+    "accept": [
+      "turtle",
+      "sea turtle",
+      "green turtle",
+      "green sea turtle"
+    ],
+    "photo": {
+      "file": "6261156ec2583949.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Turtle by Jan Beránek (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Green sea turtles are named for the greenish colour of their fat, not their shell."
+  },
+  {
+    "id": 57,
+    "answer": "hyena",
+    "display": "a hyena",
+    "accept": [
+      "hyena",
+      "hyaena",
+      "spotted hyena",
+      "spotted hyaena"
+    ],
+    "photo": {
+      "file": "bfee944fa7d88e90.jpg",
+      "width": 1600,
+      "height": 859,
+      "credit": "Hyena by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Spotted hyena clans are run by females, who are larger and more dominant than the males."
+  },
+  {
+    "id": 58,
+    "answer": "duck",
+    "display": "a duck",
+    "accept": [
+      "duck",
+      "gadwall"
+    ],
+    "photo": {
+      "file": "0a9ddea5503e24eb.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Duck by Paul Danese (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Gadwalls often steal from diving ducks and coots, snatching the weeds they bring up before they can eat them."
+  },
+  {
+    "id": 59,
+    "answer": "kangaroo",
+    "display": "a kangaroo",
+    "accept": [
+      "kangaroo",
+      "eastern grey kangaroo",
+      "eastern gray kangaroo",
+      "grey kangaroo",
+      "gray kangaroo",
+      "forester kangaroo"
+    ],
+    "photo": {
+      "file": "e2aa0a720eb0910c.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Kangaroo by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "When moving slowly, a kangaroo uses its tail as a fifth leg, pushing off with it as hard as with both legs together."
+  },
+  {
+    "id": 60,
+    "answer": "shark",
+    "display": "a shark",
+    "accept": [
+      "shark",
+      "blue shark"
+    ],
+    "photo": {
+      "file": "b1f5684b3f7035ef.jpg",
+      "width": 1600,
+      "height": 1085,
+      "credit": "Shark by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.46,
+      "y": 0.6
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Blue sharks are long-distance travellers, some crossing the whole Atlantic Ocean."
+  },
+  {
+    "id": 61,
+    "answer": "lynx",
+    "display": "a lynx",
+    "accept": [
+      "lynx",
+      "eurasian lynx"
+    ],
+    "photo": {
+      "file": "ce0b199399724eac.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Lynx by David Castor (Public domain)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.65
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The Eurasian lynx is the largest lynx, and its wide, furry paws work like snowshoes."
+  },
+  {
+    "id": 62,
+    "answer": "pig",
+    "display": "a pig",
+    "accept": [
+      "pig",
+      "piglet",
+      "hog",
+      "sow",
+      "swine"
+    ],
+    "photo": {
+      "file": "9e424d08cebd6ee7.jpg",
+      "width": 1600,
+      "height": 998,
+      "credit": "Pig by Alexandr frolov (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.62,
+      "y": 0.3
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Pigs can barely sweat, so they wallow in mud to cool off and protect their skin from sunburn."
+  },
+  {
+    "id": 63,
+    "answer": "alligator",
+    "display": "an alligator",
+    "accept": [
+      "alligator",
+      "american alligator",
+      "gator"
+    ],
+    "photo": {
+      "file": "3f8f8272b9ae1186.jpg",
+      "width": 1600,
+      "height": 1157,
+      "credit": "Alligator by Ianaré Sévi (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.38,
+      "y": 0.62
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "An alligator can go through around 3,000 teeth in its lifetime, replacing each one as it wears down."
+  },
+  {
+    "id": 64,
+    "answer": "chimpanzee",
+    "display": "a chimpanzee",
+    "accept": [
+      "chimpanzee",
+      "chimp",
+      "common chimpanzee"
+    ],
+    "photo": {
+      "file": "6185e47b762fbdd7.jpg",
+      "width": 1600,
+      "height": 1071,
+      "credit": "Chimpanzee by Carlos Valenzuela (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.58,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Chimpanzees make tools: they strip twigs to fish termites from mounds and use stones to crack nuts."
+  },
+  {
+    "id": 65,
+    "answer": "seal",
+    "display": "a seal",
+    "accept": [
+      "seal",
+      "harbor seal",
+      "harbour seal",
+      "common seal"
+    ],
+    "photo": {
+      "file": "ae6dbb22eab752da.jpg",
+      "width": 1600,
+      "height": 980,
+      "credit": "Seal by Jürgen Hamann (CC BY 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Harbour seals can sleep underwater, rising to the surface to breathe without fully waking up."
+  },
+  {
+    "id": 66,
+    "answer": "rabbit",
+    "display": "a rabbit",
+    "accept": [
+      "rabbit",
+      "bunny",
+      "cottontail",
+      "eastern cottontail",
+      "cottontail rabbit"
+    ],
+    "photo": {
+      "file": "3b352e56fdd16a02.jpg",
+      "width": 1600,
+      "height": 1300,
+      "credit": "Rabbit by The High Fin Sperm Whale (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.48,
+      "y": 0.6
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Cottontail rabbits run in zigzags to shake off predators."
+  },
+  {
+    "id": 67,
+    "answer": "panda",
+    "display": "a panda",
+    "accept": [
+      "panda",
+      "giant panda",
+      "panda bear"
+    ],
+    "photo": {
+      "file": "86a50b5d0c3f2776.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Panda by Gzen92 (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.4,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A giant panda eats for up to 14 hours a day, getting through 12 to 38 kg of bamboo."
+  },
+  {
+    "id": 68,
+    "answer": "walrus",
+    "display": "a walrus",
+    "accept": [
+      "walrus"
+    ],
+    "photo": {
+      "file": "13bdcb68243e07c9.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Walrus by AWeith (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.2,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Walruses use their tusks to haul themselves out onto the ice; their scientific name means 'tooth-walking sea horse'."
+  },
+  {
+    "id": 69,
+    "answer": "otter",
+    "display": "an otter",
+    "accept": [
+      "otter",
+      "asian smallclawed otter",
+      "smallclawed otter",
+      "small clawed otter",
+      "asian small clawed otter"
+    ],
+    "photo": {
+      "file": "7abb5aa5ac24ddd1.jpg",
+      "width": 1600,
+      "height": 1003,
+      "credit": "Otter by Clément Bardot (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.7,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Asian small-clawed otters are the smallest otters in the world, and feel for crabs and shellfish with their nimble paws."
+  },
+  {
+    "id": 70,
+    "answer": "wolf",
+    "display": "a wolf",
+    "accept": [
+      "wolf",
+      "grey wolf",
+      "gray wolf"
+    ],
+    "photo": {
+      "file": "061403e22318f4c5.jpg",
+      "width": 1383,
+      "height": 1600,
+      "credit": "Wolf by Clément Bardot (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A wolf's howl can be heard as far as 10 km away."
   }
 ]

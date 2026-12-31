@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildShareText, resultLine, shareResults, tryResults } from '../../src/lib/share';
+import { shareResults, tryResults } from '../../src/lib/share';
 
 describe('tryResults', () => {
   it('marks the winning guess, and only it, as a hit', () => {
@@ -8,30 +8,6 @@ describe('tryResults', () => {
 
   it('has no hit in a loss', () => {
     expect(tryResults(['fox', 'badger'], false)).toEqual(['miss', 'miss']);
-  });
-});
-
-describe('resultLine', () => {
-  it('pads the tries never spent', () => {
-    expect(resultLine(['miss', 'skip', 'hit'])).toBe('🟥⬜🟩⬛⬛⬛');
-  });
-
-  it('fills the row when every try is used', () => {
-    expect(resultLine(Array(6).fill('miss'))).toBe('🟥🟥🟥🟥🟥🟥');
-  });
-});
-
-describe('buildShareText', () => {
-  it('scores a win by tries used', () => {
-    expect(buildShareText(12, ['miss', 'hit'], true)).toBe('Close Call #12 2/6\n\n🔍 🟥🟩⬛⬛⬛⬛\n\ncloseall'.replace('closeall', 'closecall.jonstuebe.com'));
-  });
-
-  it('scores a loss as X', () => {
-    expect(buildShareText(3, Array(6).fill('miss'), false)).toContain('Close Call #3 X/6');
-  });
-
-  it('never names the animal', () => {
-    expect(buildShareText(1, ['hit'], true)).not.toMatch(/raccoon/i);
   });
 });
 

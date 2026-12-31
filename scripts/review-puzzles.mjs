@@ -183,7 +183,7 @@ const PAGE = `<!doctype html>
   const visible = () => state.puzzles.filter((p) => filter === 'all' || !done(p));
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  // Same placement as src/lib/viewfinder.ts: cover the square, magnify about the focus, never show an edge.
+  // Same placement as src/game/lens.js: cover the square, magnify about the focus, never show an edge.
   function frame(size, photo, focus, zoom) {
     const aspect = photo.width / photo.height;
     const width = aspect >= 1 ? size * aspect : size, height = aspect >= 1 ? size : size / aspect;

@@ -8,16 +8,6 @@ const stroke = {
   strokeLinejoin: 'round' as const,
 };
 
-/** Viewfinder corners around a focus point. */
-export function LogoMark() {
-  return (
-    <svg className="logo-mark" viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.4} strokeLinecap="square">
-      <path d="M3 8.5V3h5.5M15.5 3H21v5.5M21 15.5V21h-5.5M8.5 21H3v-5.5" />
-      <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 /** A Try's outcome by shape as well as colour: dot for a hit, cross for a miss, dash for a zoom-out. */
 export function ResultMark({ result }: { result: TryResult }) {
   return (
@@ -60,26 +50,6 @@ export function CloseIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
       <path d="M6 6l12 12M18 6 6 18" />
-    </svg>
-  );
-}
-
-export function ShareIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke} strokeWidth={2.2}>
-      <circle cx="18" cy="5" r="3" />
-      <circle cx="6" cy="12" r="3" />
-      <circle cx="18" cy="19" r="3" />
-      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
-    </svg>
-  );
-}
-
-export function ZoomOutIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M15.5 15.5 21 21M7.5 10.5h6" />
     </svg>
   );
 }
