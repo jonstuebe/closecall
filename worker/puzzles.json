@@ -2049,5 +2049,1453 @@
       1
     ],
     "fact": "A wolf's howl can be heard as far as 10 km away."
+  },
+  {
+    "id": 71,
+    "answer": "parrot",
+    "display": "a parrot",
+    "accept": [
+      "parrot",
+      "turquoisefronted amazon",
+      "turquoise fronted amazon",
+      "bluefronted amazon",
+      "blue fronted amazon",
+      "amazon parrot",
+      "amazon"
+    ],
+    "photo": {
+      "file": "475f0e72ebc32e43.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Parrot by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Parrots can be left-footed or right-footed: most pick up their food with the same foot every time."
+  },
+  {
+    "id": 72,
+    "answer": "badger",
+    "display": "a badger",
+    "accept": [
+      "badger",
+      "european badger",
+      "eurasian badger"
+    ],
+    "photo": {
+      "file": "04161ffc723bb70a.jpg",
+      "width": 1600,
+      "height": 1066,
+      "credit": "Badger by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Badgers are tidy housekeepers: they carry fresh bedding into their setts and dig their latrines outside."
+  },
+  {
+    "id": 73,
+    "answer": "jellyfish",
+    "display": "a jellyfish",
+    "accept": [
+      "jellyfish",
+      "jelly",
+      "mauve stinger",
+      "purple stinger"
+    ],
+    "photo": {
+      "file": "a8870382797d8ef8.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Jellyfish by Hans Hillewaert (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.25
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The mauve stinger jellyfish glows in the dark: its Latin name, 'noctiluca', combines the words for night and light."
+  },
+  {
+    "id": 74,
+    "answer": "horse",
+    "display": "a horse",
+    "accept": [
+      "horse",
+      "foal",
+      "haflinger",
+      "haflinger horse"
+    ],
+    "photo": {
+      "file": "a9c5f0c40d16d5cb.jpg",
+      "width": 1067,
+      "height": 1600,
+      "credit": "Horse by Böhringer Friedrich (CC BY-SA 2.5)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.25
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Horses can doze standing up, but they have to lie down to reach the deep sleep that dreams come in."
+  },
+  {
+    "id": 75,
+    "answer": "gecko",
+    "display": "a gecko",
+    "accept": [
+      "gecko",
+      "day gecko",
+      "bluetailed day gecko",
+      "blue tailed day gecko"
+    ],
+    "photo": {
+      "file": "77d5acf2435c4f5f.jpg",
+      "width": 1600,
+      "height": 800,
+      "credit": "Gecko by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Most geckos have no eyelids, so they lick their eyes to keep them clean."
+  },
+  {
+    "id": 76,
+    "answer": "cougar",
+    "display": "a cougar",
+    "accept": [
+      "cougar",
+      "puma",
+      "mountain lion",
+      "panther",
+      "catamount"
+    ],
+    "photo": {
+      "file": "6ce459fe34f4643e.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Cougar by Luis Miguel Bugallo Sánchez (Lmbuga) (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.79,
+      "y": 0.65
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The cougar holds the record for the animal with the most names: more than 40 in English alone."
+  },
+  {
+    "id": 77,
+    "answer": "pigeon",
+    "display": "a pigeon",
+    "accept": [
+      "pigeon",
+      "feral pigeon",
+      "rock dove",
+      "rock pigeon"
+    ],
+    "photo": {
+      "file": "fc57035969e51cf8.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Pigeon by Romzig (CC0)"
+    },
+    "focus": {
+      "x": 0.32,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Pigeons feed their chicks on a kind of milk, which both the mother and the father make in their throats."
+  },
+  {
+    "id": 78,
+    "answer": "porcupine",
+    "display": "a porcupine",
+    "accept": [
+      "porcupine",
+      "north american porcupine"
+    ],
+    "photo": {
+      "file": "a7d8ff3653b08607.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Porcupine by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A North American porcupine has around 30,000 quills, but it can't shoot a single one of them."
+  },
+  {
+    "id": 79,
+    "answer": "tortoise",
+    "display": "a tortoise",
+    "accept": [
+      "tortoise",
+      "giant tortoise",
+      "aldabra giant tortoise",
+      "aldabra tortoise"
+    ],
+    "photo": {
+      "file": "9fe9696aad76b021.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Tortoise by NorbertNagel (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.38,
+      "y": 0.65
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Aldabra giant tortoises can drink through their noses, sucking up rainwater from puddles too shallow for their mouths."
+  },
+  {
+    "id": 80,
+    "answer": "moth",
+    "display": "a moth",
+    "accept": [
+      "moth",
+      "owl moth"
+    ],
+    "photo": {
+      "file": "67d1d3d452fe0712.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Moth by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The big eyespots on this moth's hindwings stay hidden at rest, then flash into view to startle predators."
+  },
+  {
+    "id": 81,
+    "answer": "llama",
+    "display": "a llama",
+    "accept": [
+      "llama"
+    ],
+    "photo": {
+      "file": "d59102c5dd193fd4.jpg",
+      "width": 1600,
+      "height": 1064,
+      "credit": "Llama by Alexandre Buisse (Nattfodd) (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.63,
+      "y": 0.57
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Mother llamas hum to their newborns."
+  },
+  {
+    "id": 82,
+    "answer": "eel",
+    "display": "an eel",
+    "accept": [
+      "eel",
+      "moray eel",
+      "moray",
+      "laced moray",
+      "honeycomb moray",
+      "leopard moray"
+    ],
+    "photo": {
+      "file": "6177b68f136f40f7.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Eel by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.52,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Moray eels have a second set of jaws in their throats, which shoot forward to drag prey down."
+  },
+  {
+    "id": 83,
+    "answer": "raven",
+    "display": "a raven",
+    "accept": [
+      "raven",
+      "common raven"
+    ],
+    "photo": {
+      "file": "657a47f8ce377db2.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Raven by Frank Schulenburg (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Young ravens have been seen sliding down snowbanks, apparently just for fun."
+  },
+  {
+    "id": 84,
+    "answer": "orangutan",
+    "display": "an orangutan",
+    "accept": [
+      "orangutan",
+      "bornean orangutan"
+    ],
+    "photo": {
+      "file": "bbdc3b63804b7134.jpg",
+      "width": 1600,
+      "height": 1063,
+      "credit": "Orangutan by Wilfredo Rodríguez (Wilfredor) (CC0)"
+    },
+    "focus": {
+      "x": 0.2,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Orangutans build themselves a fresh bed of branches and leaves in the trees each night."
+  },
+  {
+    "id": 85,
+    "answer": "beetle",
+    "display": "a beetle",
+    "accept": [
+      "beetle",
+      "darkling beetle"
+    ],
+    "photo": {
+      "file": "ea3e543938d03b63.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Beetle by Basile Morin (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.42,
+      "y": 0.3
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "About one in every four animal species known to science is a beetle."
+  },
+  {
+    "id": 86,
+    "answer": "donkey",
+    "display": "a donkey",
+    "accept": [
+      "donkey",
+      "ass",
+      "burro",
+      "donkey foal"
+    ],
+    "photo": {
+      "file": "797bd4cd0913f378.jpg",
+      "width": 1600,
+      "height": 1068,
+      "credit": "Donkey by Wolfgang Moroder (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.57,
+      "y": 0.37
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Farmers use donkeys as bodyguards for sheep: they bray at predators and kick out to drive them off."
+  },
+  {
+    "id": 87,
+    "answer": "penguin",
+    "display": "a penguin",
+    "accept": [
+      "penguin",
+      "rockhopper penguin",
+      "rockhopper",
+      "northern rockhopper penguin",
+      "northern rockhopper"
+    ],
+    "photo": {
+      "file": "5c79dec1e0059451.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Penguin by Katie Chan (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.65
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Rockhopper penguins live up to their name, bouncing over the rocks with both feet together instead of waddling."
+  },
+  {
+    "id": 88,
+    "answer": "chipmunk",
+    "display": "a chipmunk",
+    "accept": [
+      "chipmunk",
+      "yellowpine chipmunk",
+      "yellow pine chipmunk"
+    ],
+    "photo": {
+      "file": "35f90f4e3f713443.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Chipmunk by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.38,
+      "y": 0.53
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Chipmunks carry food home in their cheek pouches, stocking a burrow larder to see them through winter."
+  },
+  {
+    "id": 89,
+    "answer": "whale",
+    "display": "a whale",
+    "accept": [
+      "whale",
+      "humpback whale",
+      "humpback"
+    ],
+    "photo": {
+      "file": "8133136fee8cc903.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Whale by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.55
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Humpback whales hunt with nets made of bubbles, swimming in a shrinking circle to trap their prey."
+  },
+  {
+    "id": 90,
+    "answer": "antelope",
+    "display": "an antelope",
+    "accept": [
+      "antelope",
+      "oryx",
+      "gemsbok"
+    ],
+    "photo": {
+      "file": "188fc2ef86768cee.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Antelope by Hans Hillewaert (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.48,
+      "y": 0.6
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Female gemsbok are armed too: their horns are often longer than the males', though thinner."
+  },
+  {
+    "id": 91,
+    "answer": "snail",
+    "display": "a snail",
+    "accept": [
+      "snail",
+      "garden snail",
+      "brown garden snail",
+      "land snail"
+    ],
+    "photo": {
+      "file": "4a57a47c71721233.jpg",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Snail by Gzen92 (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Garden snails stab each other with tiny chalky spikes, called love darts, when they mate."
+  },
+  {
+    "id": 92,
+    "answer": "turkey",
+    "display": "a turkey",
+    "accept": [
+      "turkey",
+      "wild turkey"
+    ],
+    "photo": {
+      "file": "ca983daf70792a89.jpg",
+      "width": 1600,
+      "height": 1158,
+      "credit": "Turkey by Rhododendrites (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Wild turkeys can fly, and most spend the night up in the trees, safe from predators."
+  },
+  {
+    "id": 93,
+    "answer": "bat",
+    "display": "a bat",
+    "accept": [
+      "bat",
+      "horseshoe bat",
+      "greater horseshoe bat"
+    ],
+    "photo": {
+      "file": "fb88db901337c969.jpg",
+      "width": 1600,
+      "height": 1600,
+      "credit": "Bat by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.73
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A greater horseshoe bat weighs less than a golf ball, but can live to the age of 30."
+  },
+  {
+    "id": 94,
+    "answer": "reindeer",
+    "display": "a reindeer",
+    "accept": [
+      "reindeer",
+      "caribou"
+    ],
+    "photo": {
+      "file": "5aac94f2c31534a8.jpg",
+      "width": 1600,
+      "height": 1066,
+      "credit": "Reindeer by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.6
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Reindeer can see ultraviolet light, which makes fur and urine stand out against the snow."
+  },
+  {
+    "id": 95,
+    "answer": "snake",
+    "display": "a snake",
+    "accept": [
+      "snake",
+      "boa",
+      "rainbow boa"
+    ],
+    "photo": {
+      "file": "156529cbb80eca6e.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Snake by Edunavia1 (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.32,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "The rainbow boa gets its shimmer from tiny ridges on its scales, which split light like prisms."
+  },
+  {
+    "id": 96,
+    "answer": "guinea pig",
+    "display": "a guinea pig",
+    "accept": [
+      "guinea pig",
+      "cavy"
+    ],
+    "photo": {
+      "file": "824be22b5db729d3.jpg",
+      "width": 1600,
+      "height": 1036,
+      "credit": "Guinea pig by Diego Delso (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Happy guinea pigs leap into the air over and over, a habit known as popcorning."
+  },
+  {
+    "id": 97,
+    "answer": "goose",
+    "display": "a goose",
+    "accept": [
+      "goose",
+      "greylag goose",
+      "greylag"
+    ],
+    "photo": {
+      "file": "ba96001f0d7ba6dd.jpg",
+      "width": 1600,
+      "height": 1052,
+      "credit": "Goose by NorbertNagel (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.4,
+      "y": 0.62
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Newly hatched goslings bond with the first moving thing they see, even if it is a person."
+  },
+  {
+    "id": 98,
+    "answer": "wolverine",
+    "display": "a wolverine",
+    "accept": [
+      "wolverine",
+      "glutton"
+    ],
+    "photo": {
+      "file": "52c4d14671b76493.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Wolverine by Musicaline (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.35,
+      "y": 0.27
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A wolverine has a special tooth at the back of its mouth, turned sideways, for tearing meat that is frozen solid."
+  },
+  {
+    "id": 99,
+    "answer": "caterpillar",
+    "display": "a caterpillar",
+    "accept": [
+      "caterpillar",
+      "peacock caterpillar",
+      "peacock butterfly caterpillar"
+    ],
+    "photo": {
+      "file": "72e598501412cd41.jpg",
+      "width": 1600,
+      "height": 1148,
+      "credit": "Caterpillar by Quartl (CC BY-SA 3.0)"
+    },
+    "focus": {
+      "x": 0.52,
+      "y": 0.61
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Peacock butterflies lay their eggs on stinging nettles, which become the caterpillars' first meal."
+  },
+  {
+    "id": 100,
+    "answer": "dolphin",
+    "display": "a dolphin",
+    "accept": [
+      "dolphin",
+      "bottlenose dolphin",
+      "common bottlenose dolphin"
+    ],
+    "photo": {
+      "file": "c8c848116f69f172.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Dolphin by טל שמע (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.52,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Every bottlenose dolphin has its own signature whistle, which works a bit like a name."
+  },
+  {
+    "id": 101,
+    "answer": "armadillo",
+    "display": "an armadillo",
+    "accept": [
+      "armadillo",
+      "ninebanded armadillo",
+      "nine banded armadillo"
+    ],
+    "photo": {
+      "file": "5d83d069686418a3.jpg",
+      "width": 1600,
+      "height": 1224,
+      "credit": "Armadillo by Rhododendrites (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.52
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Nine-banded armadillos come in fours: a single egg splits to make identical quadruplets."
+  },
+  {
+    "id": 102,
+    "answer": "falcon",
+    "display": "a falcon",
+    "accept": [
+      "falcon",
+      "peregrine falcon",
+      "peregrine"
+    ],
+    "photo": {
+      "file": "e4a5839f1450a7fd.jpg",
+      "width": 1579,
+      "height": 1600,
+      "credit": "Falcon by Sumeet Moghe (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.47
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A diving peregrine falcon is thought to top 320 km/h (200 mph), which would make it the fastest animal on Earth."
+  },
+  {
+    "id": 103,
+    "answer": "buffalo",
+    "display": "a buffalo",
+    "accept": [
+      "buffalo",
+      "african buffalo",
+      "cape buffalo"
+    ],
+    "photo": {
+      "file": "b30d068aa6ca2b98.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Buffalo by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.46,
+      "y": 0.36
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "African buffalo seem to vote on where to go: females stand up and face the way they want the herd to head."
+  },
+  {
+    "id": 104,
+    "answer": "salamander",
+    "display": "a salamander",
+    "accept": [
+      "salamander",
+      "fire salamander"
+    ],
+    "photo": {
+      "file": "23ad6dee1483e10f.jpg",
+      "width": 1600,
+      "height": 1065,
+      "credit": "Salamander by Uoaei1 (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.58,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "People once believed that salamanders could live in fire, a legend at least as old as Aristotle."
+  },
+  {
+    "id": 105,
+    "answer": "hare",
+    "display": "a hare",
+    "accept": [
+      "hare",
+      "european hare",
+      "brown hare"
+    ],
+    "photo": {
+      "file": "bc1bc88c56f74733.jpg",
+      "width": 1600,
+      "height": 1065,
+      "credit": "Hare by Jakub Hałun (CC BY 4.0)"
+    },
+    "focus": {
+      "x": 0.52,
+      "y": 0.48
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Boxing hares are often not rival males: it can be a female fighting off a male she isn't interested in."
+  },
+  {
+    "id": 106,
+    "answer": "emu",
+    "display": "an emu",
+    "accept": [
+      "emu"
+    ],
+    "photo": {
+      "file": "63d32dd190e4b10f.jpg",
+      "width": 1600,
+      "height": 1280,
+      "credit": "Emu by JJ Harrison (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.4,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Emu fathers sit on the eggs for around eight weeks, hardly eating or drinking the whole time."
+  },
+  {
+    "id": 107,
+    "answer": "coyote",
+    "display": "a coyote",
+    "accept": [
+      "coyote"
+    ],
+    "photo": {
+      "file": "1f788b41dceed362.jpg",
+      "width": 1120,
+      "height": 1600,
+      "credit": "Coyote by Frank Schulenburg (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.48,
+      "y": 0.47
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Coyotes sometimes team up with badgers to hunt burrowing rodents."
+  },
+  {
+    "id": 108,
+    "answer": "grasshopper",
+    "display": "a grasshopper",
+    "accept": [
+      "grasshopper",
+      "variegated grasshopper"
+    ],
+    "photo": {
+      "file": "7c19f7afdf6f3cb8.jpg",
+      "width": 1600,
+      "height": 1066,
+      "credit": "Grasshopper by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.62
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A grasshopper's ears are on its belly, tucked under its wings."
+  },
+  {
+    "id": 109,
+    "answer": "tapir",
+    "display": "a tapir",
+    "accept": [
+      "tapir",
+      "bairds tapir",
+      "central american tapir"
+    ],
+    "photo": {
+      "file": "a3152814a30b2189.jpg",
+      "width": 1600,
+      "height": 1209,
+      "credit": "Tapir by Rhododendrites (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.47,
+      "y": 0.22
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Baby tapirs are born with stripes and spots, which hide them in dappled forest light and fade within months."
+  },
+  {
+    "id": 110,
+    "answer": "heron",
+    "display": "a heron",
+    "accept": [
+      "heron",
+      "grey heron",
+      "gray heron"
+    ],
+    "photo": {
+      "file": "5639a9aa3c8e9b96.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Heron by Alexis Lours (CC BY 4.0)"
+    },
+    "focus": {
+      "x": 0.62,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Volunteers have counted Britain's grey heron nests every year since 1928, the longest-running survey of any breeding bird."
+  },
+  {
+    "id": 111,
+    "answer": "hamster",
+    "display": "a hamster",
+    "accept": [
+      "hamster",
+      "european hamster",
+      "common hamster"
+    ],
+    "photo": {
+      "file": "b9a24cf07c7ae675.jpg",
+      "width": 1600,
+      "height": 1066,
+      "credit": "Hamster by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A wild European hamster usually stores 2 to 3 kg of food for winter, but hoards of up to 65 kg have been found."
+  },
+  {
+    "id": 112,
+    "answer": "sea lion",
+    "display": "a sea lion",
+    "accept": [
+      "sea lion",
+      "california sea lion"
+    ],
+    "photo": {
+      "file": "050b698d2990ba02.jpg",
+      "width": 1600,
+      "height": 1239,
+      "credit": "Sea lion by Rhododendrites (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.38,
+      "y": 0.72
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A California sea lion called Ronan learned to bob her head in time to music."
+  },
+  {
+    "id": 113,
+    "answer": "deer",
+    "display": "a deer",
+    "accept": [
+      "deer",
+      "chital",
+      "spotted deer",
+      "axis deer"
+    ],
+    "photo": {
+      "file": "574c5e41a1d82b60.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Deer by Tisha Mukherjee (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.7
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Chital deer team up with langur monkeys: the monkeys keep watch from the trees, while the deer sniff out danger below."
+  },
+  {
+    "id": 114,
+    "answer": "chicken",
+    "display": "a chicken",
+    "accept": [
+      "chicken",
+      "rooster",
+      "cockerel"
+    ],
+    "photo": {
+      "file": "9dd721c86d89dc86.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Chicken by Norbert Nagel (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.6
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Chickens descend from the red junglefowl, a wild bird that still lives in the forests of Asia."
+  },
+  {
+    "id": 115,
+    "answer": "anteater",
+    "display": "an anteater",
+    "accept": [
+      "anteater",
+      "giant anteater"
+    ],
+    "photo": {
+      "file": "b62d48fcf77e5fb2.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Anteater by Giles Laurent (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.45,
+      "y": 0.38
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A giant anteater can flick its 60 cm (2 ft) tongue in and out up to 150 times a minute."
+  },
+  {
+    "id": 116,
+    "answer": "yak",
+    "display": "a yak",
+    "accept": [
+      "yak",
+      "domestic yak"
+    ],
+    "photo": {
+      "file": "62a954362006eb12.jpg",
+      "width": 1600,
+      "height": 1122,
+      "credit": "Yak by Alexandr frolov (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.6,
+      "y": 0.5
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Yaks don't moo, they grunt: the domestic yak's scientific name means 'grunting ox'."
+  },
+  {
+    "id": 117,
+    "answer": "platypus",
+    "display": "a platypus",
+    "accept": [
+      "platypus",
+      "duckbilled platypus",
+      "duck billed platypus"
+    ],
+    "photo": {
+      "file": "44518169058f0625.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Platypus by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.42,
+      "y": 0.42
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "A platypus hunts underwater with its eyes, ears and nose shut, sensing the tiny electric currents its prey gives off."
+  },
+  {
+    "id": 118,
+    "answer": "moose",
+    "display": "a moose",
+    "accept": [
+      "moose"
+    ],
+    "photo": {
+      "file": "b366b46eb015f60f.jpg",
+      "width": 1600,
+      "height": 1185,
+      "credit": "Moose by Diego Delso (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Moose can dive more than 5 metres to graze on lake plants, closing their nostrils to keep the water out."
+  },
+  {
+    "id": 119,
+    "answer": "wombat",
+    "display": "a wombat",
+    "accept": [
+      "wombat",
+      "common wombat",
+      "barenosed wombat",
+      "bare nosed wombat"
+    ],
+    "photo": {
+      "file": "23506fadd9b09a63.jpg",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Wombat by Charles J. Sharp (CC BY-SA 4.0)"
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Wombats do cube-shaped poos, and pile them up to mark their territory."
+  },
+  {
+    "id": 120,
+    "answer": "beaver",
+    "display": "a beaver",
+    "accept": [
+      "beaver",
+      "eurasian beaver",
+      "european beaver"
+    ],
+    "photo": {
+      "file": "0599d7f82e7eaff7.jpg",
+      "width": 1600,
+      "height": 1064,
+      "credit": "Beaver by Stephan Sprinz (CC BY 4.0)"
+    },
+    "focus": {
+      "x": 0.68,
+      "y": 0.38
+    },
+    "zooms": [
+      8,
+      5.5,
+      3.8,
+      2.6,
+      1.7,
+      1
+    ],
+    "fact": "Beavers have orange teeth: the colour comes from iron, which toughens the enamel."
   }
 ]
